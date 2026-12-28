@@ -61,7 +61,7 @@
       },
       "message": {
         "label": "Message",
-        "placeholder": "Your message..."
+        "placeholder": "Explain your message in detail..."
       },
       "prayer": {
         "from": {
@@ -81,7 +81,11 @@
       },
       "termsAndPrivacy": {
         "label": "I and accepted the <0>Privacy Policy</0> and the <1>Terms and Conditions</1> of the web site"
-      }
+      },
+      "successContact": "Message sent successfully. We will contact you as soon as possible.",
+      "successPrayer": "Prayer request sent successfully. We will pray for your need.",
+      "errorContact": "Error sending message. Please try again later.",
+      "errorPrayer": "Error sending prayer request. Please try again later."
     },
     "images": {
       "og": "Principal logo with a representation of church adorating",

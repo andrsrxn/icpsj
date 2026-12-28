@@ -17,6 +17,8 @@ const lang = getLangFromUrl(Astro.url)
   <head>
     <Head title={title} description={description} image={image} preload={preload}>
       <slot name='schema' slot='schema' />
+      <slot name='scripts' slot='scripts' />
+      <slot name='preload' slot='preload' />
     </Head>
   </head>
 

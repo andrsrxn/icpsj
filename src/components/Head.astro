@@ -35,6 +35,33 @@ const REGEX_THEME_COOKIE = /(?:^|;\s*)theme=(dark|light)(?:;|$)/u
   })()
 </script>
 
+<script>
+  import { initBotId } from 'botid/client/core'
+
+  initBotId({
+    protect: [
+      {
+        path: '/_actions/sendContact/',
+        method: 'POST',
+      },
+      {
+        path: '/_actions/sendContact',
+        method: 'POST',
+      },
+      {
+        path: '/_actions/sendPrayerRequest/',
+        method: 'POST',
+      },
+      {
+        path: '/_actions/sendPrayerRequest',
+        method: 'POST',
+      },
+    ],
+  })
+</script>
+
+<slot name='scripts' />
+
 <!-- Global Metadata -->
 <meta charset='utf-8' />
 <meta name='viewport' content='width=device-width,initial-scale=1' />
@@ -59,6 +86,8 @@ const REGEX_THEME_COOKIE = /(?:^|;\s*)theme=(dark|light)(?:;|$)/u
 <!-- Preload -->
 <Font cssVariable='--font-open-sans' preload />
 <Font cssVariable='--font-merriweather' preload />
+
+<link rel='preconnect' href='https://res.cloudinary.com' />
 <slot name='preload' />
 
 <!-- Open Graph / Facebook -->

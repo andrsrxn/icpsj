@@ -58,6 +58,8 @@ export const COMPANY = {
 
   emails: {
     info: `info@${SITE.domain}`,
+    web: `web@${SITE.domain}`,
+    noReply: `noreply@updates.${SITE.domain}`,
   },
   foundingDate: '2021-01-31',
 }

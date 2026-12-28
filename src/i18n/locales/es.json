@@ -61,7 +61,7 @@
       },
       "message": {
         "label": "Mensaje",
-        "placeholder": "Tu mensaje..."
+        "placeholder": "Explica más a fondo tu mensaje..."
       },
       "prayer": {
         "from": {
@@ -81,7 +81,11 @@
       },
       "termsAndPrivacy": {
         "label": "He leído y acepto la <0>Política de Privacidad</0> y los <1>Términos y Condiciones</1> del sitio web"
-      }
+      },
+      "successContact": "Mensaje enviado exitosamente. Nos estaremos comunicando contigo lo más pronto posible.",
+      "successPrayer": "Petición enviada exitosamente. Estaremos orando por tu necesidad.",
+      "errorContact": "Error al enviar el mensaje. Inténtalo de nuevo más tarde.",
+      "errorPrayer": "Error al enviar la petición. Inténtalo de nuevo más tarde."
     },
     "images": {
       "og": "Logo principal con representación de iglesia adorando",
@@ -200,7 +204,7 @@
         },
         "mision": {
           "title": "Misión",
-          "description": "Llevar el evangelio a toda persona, sin importar dónde esté, y format discípulos firmes en el camino de Dios."
+          "description": "Llevar el evangelio a toda persona, sin importar dónde esté, y formar discípulos firmes en el camino de Dios."
         },
         "vision": {
           "title": "Visión",

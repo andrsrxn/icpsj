@@ -1,5 +1,5 @@
 ---
-import { IconMail } from '@andrsrxn/icons'
+import { IconCheckCircle, IconMail, IconWarningTriangle } from '@andrsrxn/icons'
 import Button from '@/components/Button.astro'
 import Checkbox from '@/components/Checkbox.astro'
 import ContactCard from '@/components/ContactCard.astro'
@@ -49,13 +49,19 @@ const translatePath = useTranslatedPath(lang)
           zoom={13}
         />
         <Divider class='my-36 lg:hidden' />
-        <form class='mt-24 lg:mt-18 flex flex-col gap-12' method='POST'>
+        <form
+          id='contact-form'
+          class='mt-24 lg:mt-18 flex flex-col gap-12'
+          data-success-contact={i18n.common.form.successContact}
+          data-error-contact={i18n.common.form.errorContact}>
           <Label>
             {i18n.common.form.fullname.label}
             <Input
               placeholder={i18n.common.form.fullname.placeholder}
               spellcheck='false'
               autocomplete='given-name'
+              name='name'
+              maxlength={50}
               minlength={3}
               required
             />
@@ -63,15 +69,26 @@ const translatePath = useTranslatedPath(lang)
 
           <Label>
             {i18n.common.form.email.label}
-            <Input placeholder={i18n.common.form.email.placeholder} type='email' required />
+            <Input
+              placeholder={i18n.common.form.email.placeholder}
+              maxlength={256}
+              type='email'
+              name='email'
+              required
+            />
           </Label>
 
           <Label>
             {i18n.common.form.message.label}
-            <Textarea placeholder={i18n.common.form.message.placeholder} required />
+            <Textarea
+              maxlength={1000}
+              placeholder={i18n.common.form.message.placeholder}
+              name='message'
+              required
+            />
           </Label>
 
-          <Checkbox label name='terms'>
+          <Checkbox label name='terms' required>
             <Trans i18nKey={i18n.common.form.termsAndPrivacy.label}>
               He leído y acepto la{' '}
               {
@@ -89,9 +106,19 @@ const translatePath = useTranslatedPath(lang)
             </Trans>
           </Checkbox>
 
-          <Button class='mt-12' full>
-            Enviar
+          <Button class='mt-12' full type='submit' id='button-submit'>
+            {i18n.common.actions.send}
           </Button>
+          <div id='form-response' class='mt-12'>
+            <Text id='form-response-error' class='gap-10 text-danger-base hidden'>
+              <IconWarningTriangle className='size-icon-responsive mt-4' />
+              <span></span>
+            </Text>
+            <Text id='form-response-success' class='gap-10 text-success-base hidden'>
+              <IconCheckCircle className='size-icon-responsive mt-4' />
+              <span></span>
+            </Text>
+          </div>
         </form>
       </div>
     </section>
@@ -142,3 +169,74 @@ const translatePath = useTranslatedPath(lang)
     </section>
   </main>
 </RootLayout>
+
+<script>
+  import { actions } from 'astro:actions'
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form')
+  const buttonSubmit = document.querySelector<HTMLButtonElement>('#button-submit')
+
+  const errorContainer = document.querySelector<HTMLElement>('#form-response-error')
+  const successContainer = document.querySelector<HTMLElement>('#form-response-success')
+  const errorText = errorContainer?.querySelector('span')
+  const successText = successContainer?.querySelector('span')
+
+  const successContact = form?.dataset.successContact ?? ''
+  const errorContact = form?.dataset.errorContact ?? ''
+
+  function resetMessages() {
+    errorContainer?.classList.add('hidden')
+    errorContainer?.classList.remove('flex')
+    successContainer?.classList.add('hidden')
+    successContainer?.classList.remove('flex')
+    if (errorText) {
+      errorText.textContent = ''
+    }
+    if (successText) {
+      successText.textContent = ''
+    }
+  }
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (!form) {
+      return
+    }
+
+    resetMessages()
+    if (buttonSubmit) {
+      buttonSubmit.disabled = true
+    }
+
+    try {
+      const formData = new FormData(form)
+      const { error } = await actions.sendContact(formData)
+
+      if (error) {
+        if (errorText) {
+          errorText.textContent = errorContact
+        }
+        errorContainer?.classList.remove('hidden')
+        errorContainer?.classList.add('flex')
+        return
+      }
+
+      if (successText) {
+        successText.textContent = successContact
+      }
+      successContainer?.classList.remove('hidden')
+      successContainer?.classList.add('flex')
+      form.reset()
+    } catch {
+      if (errorText) {
+        errorText.textContent = errorContact
+      }
+      errorContainer?.classList.remove('hidden')
+      errorContainer?.classList.add('flex')
+    } finally {
+      if (buttonSubmit) {
+        buttonSubmit.disabled = false
+      }
+    }
+  })
+</script>

@@ -1,4 +1,5 @@
 ---
+import { IconCheckCircle, IconWarningTriangle } from '@andrsrxn/icons'
 import Button from '@/components/Button.astro'
 import Checkbox from '@/components/Checkbox.astro'
 import Image from '@/components/Image.astro'
@@ -44,11 +45,13 @@ const translatePath = useTranslatedPath(lang)
           <form
             id='prayer-form'
             class='mt-24 lg:mt-32 flex flex-col gap-12 max-w-screen-sm mx-auto'
-            method='POST'>
+            data-success-prayer={i18n.common.form.successPrayer}
+            data-error-prayer={i18n.common.form.errorPrayer}>
             <Label>
               {i18n.common.form.prayer.from.label}
               <Input
                 id='prayer-from'
+                name='from'
                 placeholder={i18n.common.form.fullname.placeholder}
                 spellcheck='false'
                 autocomplete='given-name'
@@ -60,6 +63,7 @@ const translatePath = useTranslatedPath(lang)
               {i18n.common.form.prayer.toWhom.label}
               <Input
                 id='prayer-to'
+                name='to'
                 placeholder={i18n.common.form.prayer.toWhom.placeholder}
                 spellcheck='false'
                 minlength={3}
@@ -71,6 +75,7 @@ const translatePath = useTranslatedPath(lang)
               <Input
                 placeholder={i18n.common.form.prayer.reasons.placeholder}
                 id='prayer-reasons'
+                name='reason'
                 minlength={3}
                 required
               />
@@ -80,6 +85,7 @@ const translatePath = useTranslatedPath(lang)
               {i18n.common.form.email.label}
               <Input
                 id='prayer-email'
+                name='email'
                 placeholder={i18n.common.form.email.placeholder}
                 type='email'
                 required
@@ -93,6 +99,7 @@ const translatePath = useTranslatedPath(lang)
 
               <Input
                 id='prayer-phone'
+                name='phone'
                 placeholder={i18n.common.form.phone.placeholder}
                 type='tel'
                 autocomplete='tel'
@@ -106,11 +113,12 @@ const translatePath = useTranslatedPath(lang)
               <Textarea
                 id='prayer-message'
                 placeholder={i18n.common.form.message.placeholder}
+                name='message'
                 required
               />
             </Label>
 
-            <Checkbox label name='terms' id='prayer-terms'>
+            <Checkbox label name='terms' id='prayer-terms' required>
               <Trans i18nKey={i18n.common.form.termsAndPrivacy.label}>
                 He leído y acepto la{' '}
                 {
@@ -128,12 +136,94 @@ const translatePath = useTranslatedPath(lang)
               </Trans>
             </Checkbox>
 
-            <Button class='mt-12' full>
+            <Button class='mt-12' full type='submit' id='button-submit'>
               {i18n.common.actions.send}
             </Button>
+
+            <div id='form-response' class='mt-12'>
+              <Text id='form-response-error' class='gap-10 text-danger-base hidden'>
+                <IconWarningTriangle className='size-icon-responsive mt-4' />
+                <span></span>
+              </Text>
+              <Text id='form-response-success' class='gap-10 text-success-base hidden'>
+                <IconCheckCircle className='size-icon-responsive mt-4' />
+                <span></span>
+              </Text>
+            </div>
           </form>
         </div>
       </div>
     </section>
   </main>
 </RootLayout>
+
+<script>
+  import { actions } from 'astro:actions'
+
+  const form = document.querySelector<HTMLFormElement>('#prayer-form')
+  const buttonSubmit = document.querySelector<HTMLButtonElement>('#button-submit')
+
+  const errorContainer = document.querySelector<HTMLElement>('#form-response-error')
+  const successContainer = document.querySelector<HTMLElement>('#form-response-success')
+  const errorText = errorContainer?.querySelector('span')
+  const successText = successContainer?.querySelector('span')
+
+  const successContact = form?.dataset.successPrayer ?? ''
+  const errorContact = form?.dataset.errorPrayer ?? ''
+
+  function resetMessages() {
+    errorContainer?.classList.add('hidden')
+    errorContainer?.classList.remove('flex')
+    successContainer?.classList.add('hidden')
+    successContainer?.classList.remove('flex')
+    if (errorText) {
+      errorText.textContent = ''
+    }
+    if (successText) {
+      successText.textContent = ''
+    }
+  }
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (!form) {
+      return
+    }
+
+    resetMessages()
+    if (buttonSubmit) {
+      buttonSubmit.disabled = true
+    }
+
+    try {
+      const formData = new FormData(form)
+      const { error } = await actions.sendPrayerRequest(formData)
+
+      if (error) {
+        if (errorText) {
+          errorText.textContent = errorContact
+        }
+        errorContainer?.classList.remove('hidden')
+        errorContainer?.classList.add('flex')
+        return
+      }
+
+      if (successText) {
+        successText.textContent = successContact
+      }
+      successContainer?.classList.remove('hidden')
+      successContainer?.classList.add('flex')
+      form.reset()
+    } catch {
+      if (errorText) {
+        errorText.textContent = errorContact
+      }
+      errorContainer?.classList.remove('hidden')
+      errorContainer?.classList.add('flex')
+    } finally {
+      if (buttonSubmit) {
+        buttonSubmit.disabled = false
+      }
+    }
+  })
+</script>

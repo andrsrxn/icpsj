@@ -1,5 +1,3 @@
-<img src="./_assets/symbol.svg" alt="Logo ICPSJ" width="40" />
-
 # Iglesia de Cristo La Presencia del Señor Jesús (ICPSJ)
 
 Blog website for a Guatemalan Christian Church.
