@@ -1,7 +1,7 @@
 export function readingTime(html: string) {
   const textOnly = html.replace(/<[^>]+>/g, '')
-  const wordCount = textOnly.split(/\s+/).length
-  const readingTimeMinutes = (wordCount / 200 + 1).toFixed()
+  const wordCount = textOnly.split(/\s+/u).length
+  const readingTimeMinutes = (wordCount / 200 + 1).toFixed(0)
   return `${readingTimeMinutes} min read`
 }
 
@@ -18,5 +18,5 @@ export function formatSlug(str: string) {
 }
 
 export function removeDiacritics(str: string) {
-  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/gu, '')
 }

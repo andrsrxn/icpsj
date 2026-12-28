@@ -1,32 +1,86 @@
 ---
 import JsonSchema from '@/components/schemas/JsonSchema.astro'
 import { COMPANY, SITE } from '@/consts'
+import { IMAGES } from '@/consts/media'
 import { getI18N } from '@/i18n'
 import { getLangFromUrl } from '@/i18n/utils'
 
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
 
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href
+const organizationId = `${SITE.url}/#organization`
+const websiteId = `${SITE.url}/#website`
+const webpageId = `${pageUrl}#webpage`
+const breadcrumbId = `${pageUrl}#breadcrumb`
+
 const content = {
   '@context': 'https://schema.org',
-  '@type': 'NGO',
-  url: SITE.URL,
-  name: SITE.TITLE,
-  alternateName: SITE.TITLE_LONG,
-  description: i18n.common.site.description,
-  image: SITE.URL + SITE.SEO.IMAGES.BANNER_SOCIAL,
-  logo: SITE.URL + SITE.SEO.IMAGES.LOGO,
-  email: COMPANY.EMAILS.INFO,
-  telephone: COMPANY.TELEPHONE,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: COMPANY.ADDRESS.STREET,
-    addressLocality: COMPANY.ADDRESS.LOCALITY,
-    addressCountry: COMPANY.ADDRESS.COUNTRY_CODE,
-    addressRegion: COMPANY.ADDRESS.REGION,
-    postalCode: COMPANY.ADDRESS.POSTAL_CODE
-  },
-  foundingDate: COMPANY.FOUNDING_DATE
+  '@graph': [
+    {
+      '@type': ['Organization', 'NGO'],
+      '@id': organizationId,
+      url: SITE.url,
+      name: COMPANY.name,
+      alternateName: COMPANY.nameShort,
+      description: i18n.common.site.description,
+      image: new URL(IMAGES.seo.bannerOg, SITE.url).href,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL(IMAGES.logos.logo, SITE.url).href,
+      },
+      email: COMPANY.emails.info,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: COMPANY.address.locality,
+        addressCountry: COMPANY.address.countryCode,
+        addressRegion: COMPANY.address.region,
+        postalCode: COMPANY.address.postalCode,
+      },
+      foundingDate: COMPANY.foundingDate,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: SITE.url,
+      name: COMPANY.name,
+      alternateName: COMPANY.nameShort,
+      description: i18n.common.site.description,
+      inLanguage: lang,
+      publisher: {
+        '@id': organizationId,
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': webpageId,
+      url: pageUrl,
+      name: COMPANY.nameLong,
+      description: i18n.common.site.description,
+      inLanguage: lang,
+      isPartOf: {
+        '@id': websiteId,
+      },
+      about: {
+        '@id': organizationId,
+      },
+      breadcrumb: {
+        '@id': breadcrumbId,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: i18n.common.links.home,
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
 }
 ---
 

@@ -9,12 +9,10 @@ const translatePath = useTranslatedPath(lang)
 const route = getRouteFromUrl(Astro.url)
 ---
 
-{
-  Array.from(Object.values(LANGUAGES)).map(lang => (
-    <link
-      rel='alternate'
-      hreflang={lang.name}
-      href={SITE.URL + translatePath(`${route ? route : ''}`, lang.name)}
-    />
-  ))
-}
+{Array.from(Object.values(LANGUAGES)).map(lang => (
+  <link
+    rel='alternate'
+    hreflang={lang.name}
+    href={SITE.url + translatePath(`${route ? route : ''}`, lang.name)}
+  />
+))}

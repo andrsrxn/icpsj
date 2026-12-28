@@ -1,13 +1,15 @@
 ---
+import { IconArrowRight, IconClock } from '@andrsrxn/icons'
+import type { HTMLAttributes } from 'astro/types'
+import { Fragment } from 'react'
 import Image from '@/components/Image.astro'
 import Bold from '@/components/typography/Bold.astro'
 import Text from '@/components/typography/Text.astro'
-import { IMAGES } from '@/consts'
+import { IMAGES } from '@/consts/media'
 import { getI18N } from '@/i18n'
 import { getLangFromUrl } from '@/i18n/utils'
 import { formatTime } from '@/utils/dates'
 import { cn } from '@/utils/theme'
-import type { HTMLAttributes } from 'astro/types'
 
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
@@ -43,55 +45,62 @@ const {
 
 <article
   class={cn(
-    'min-h-[500px] rounded-tl-lg rounded-tr-lg w-full bg-surface flex flex-col lg:flex-row overflow-hidden shadow-lg',
+    'min-h-[500px] rounded-t-xl w-full bg-surface flex flex-col lg:flex-row overflow-hidden shadow-lg',
     className
   )}
   {...props}>
-  <div class='p-18 md:p-32 rounded-lg flex flex-col gap-6 lg:w-[45%]'>
-    <Text type='inline' class='text-primary-base' tablet='lg'>{day}</Text>
-    <Text type='label' size='3xl' tablet='4xl'>{title}</Text>
-    <Text priority='secondary' tablet='lg'>{description}</Text>
-    {
-      topic && (
-        <Fragment>
-          <div class='md:text-body-lg border-t-2 border-base-bold mt-12 pt-18 '>
-            <Bold>{i18n.common.labels.topic}:</Bold>
-            <Text class='inline-block' tablet='lg'>
-              {topic}
-            </Text>
-          </div>
-          {cite && (
-            <Text type='inline' size='sm' tablet='base'>
-              {cite}
-            </Text>
-          )}
-        </Fragment>
-      )
-    }
-    {
-      pastors && pastors.length > 0 && (
-        <Fragment>
-          <div class='flex gap-16 flex-wrap border-t-2 border-base-bold mt-12 pt-18'>
-            {pastors.map(pastor => (
-              <div class='flex items-center gap-12 shrink-0'>
-                <div class='size-32 bg-base flex items-end justify-center rounded-full overflow-hidden border shadow-sm'>
-                  <Image
-                    src={pastor.avatar ?? IMAGES.FALLBACKS.AVATAR_CARD}
-                    alt=''
-                    class='size-28'
-                  />
-                </div>
+  <div class='p-18 md:p-32 rounded-lg flex flex-col gap-10 lg:w-[45%]'>
+    <Text type='inline' class='text-primary-base' tablet='lg'>
+      {day}
+    </Text>
+    <Text type='label' size='3xl' tablet='4xl'>
+      {title}
+    </Text>
+    <Text priority='secondary' tablet='lg'>
+      {description}
+    </Text>
+    {topic && (
+      <>
+        <div class='md:text-body-lg border-t border-base mt-12 pt-18'>
+          <Bold>{i18n.common.labels.topic}:</Bold>
+          <Text class='inline-block' tablet='lg'>
+            {topic}
+          </Text>
+        </div>
+        {cite && (
+          <Text type='inline' size='sm' tablet='base'>
+            {cite}
+          </Text>
+        )}
+      </>
+    )}
+    {pastors && pastors.length > 0 && (
+      <div class='flex gap-16 flex-wrap border-t border-base mt-12 pt-24'>
+        {pastors.map(pastor => (
+          <div class='flex items-center gap-12 shrink-0'>
+            <div class='size-32 bg-base flex items-end justify-center rounded-full overflow-hidden border shadow-sm'>
+              <Image
+                src={pastor.avatar ?? IMAGES.fallbacks.avatarCard}
+                alt='Avatar'
+                class='size-28'
+              />
+            </div>
 
-                <Text>{pastor.name}</Text>
-              </div>
-            ))}
+            <Text>{pastor.name}</Text>
           </div>
-        </Fragment>
-      )
-    }
+        ))}
+      </div>
+    )}
 
-    <Text type='label' size='3xl' class='border-t-2 border-base-bold mt-12 pt-18'>
-      {formatTime({ time: startsAt, lang })} - {formatTime({ time: endsAt, lang })}
+    <Text type='label' size='3xl' class='border-t border-base mt-16 pt-24'>
+      <div class='flex justify-between items-center'>
+        <IconClock className='text-base-subtle' />
+        <span class='flex items-center gap-12'>
+          {formatTime({ time: startsAt, lang })}{' '}
+          <IconArrowRight className='size-icon-sm text-base-subtle' />{' '}
+          {formatTime({ time: endsAt, lang })}
+        </span>
+      </div>
     </Text>
   </div>
   <div class='mt-20 bg-surface dark relative lg:mt-0'>

@@ -1,7 +1,7 @@
 ---
+import { getEntry, render } from 'astro:content'
 import { getLangFromUrl } from '@/i18n/utils'
 import DevotionalPost from '@/layouts/DevotionalPost.astro'
-import { getEntry } from 'astro:content'
 
 const lang = getLangFromUrl(Astro.url)
 
@@ -10,11 +10,11 @@ const { slug } = Astro.params
 if (slug === undefined) {
   throw new Error('not slug found')
 }
-const entry = await getEntry('devotionals', lang + '/' + slug)
+const entry = await getEntry('devotionals', `${lang}/${slug}`)
 if (entry === undefined) {
   return Astro.redirect('/404')
 }
-const { Content } = await entry.render()
+const { Content } = await render(entry)
 ---
 
 <DevotionalPost {...entry.data} slug={slug}>

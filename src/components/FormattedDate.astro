@@ -1,7 +1,7 @@
 ---
+import type { HTMLAttributes } from 'astro/types'
 import { getLangFromUrl } from '@/i18n/utils'
 import { formatDate } from '@/utils/dates'
-import type { HTMLAttributes } from 'astro/types'
 
 interface Props extends HTMLAttributes<'time'> {
   date: Date

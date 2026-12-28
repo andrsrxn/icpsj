@@ -1,4 +1,5 @@
 ---
+import type { HTMLAttributes } from 'astro/types'
 import FormattedDate from '@/components/FormattedDate.astro'
 import Link from '@/components/Link.astro'
 import Heading from '@/components/typography/Heading.astro'
@@ -6,7 +7,6 @@ import Text from '@/components/typography/Text.astro'
 import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils'
 import { formatSlug } from '@/utils/articles'
 import { cn } from '@/utils/theme'
-import type { HTMLAttributes } from 'astro/types'
 
 const lang = getLangFromUrl(Astro.url)
 
@@ -37,11 +37,14 @@ const {
 const formatedSlug = formatSlug(slug)
 ---
 
-<article class={cn('', className)} {...props}>
+<article {...props}>
   <Link
     wrapper
     href={`${translatePath('/devocionales')}/${formatedSlug}`}
-    class='flex-col gap-8 bg-base hover:bg-base-hover rounded-base p-8 md:flex-row md:gap-20 md:justify-between md:w-full md:p-18 h-full'>
+    class={cn(
+      'flex-col gap-8 bg-base hover:bg-base-hover rounded-xl p-8 md:flex-row md:gap-20 md:justify-between md:w-full md:p-18 h-full',
+      className
+    )}>
     <div class='shrink-0 md:w-[25%]'>
       <FormattedDate
         date={createdAt}
@@ -49,9 +52,15 @@ const formatedSlug = formatSlug(slug)
       />
     </div>
     <div class='flex flex-col gap-8 md:flex-1 md:w-[65%]'>
-      <Heading level={3} size='sm' tv='base'>{title}</Heading>
-      <Text type='label' class='text-primary-base' size='sm' tv='base'>{cite}</Text>
-      <Text priority='secondary' class='line-clamp-2' size='sm' tv='base'>{description}</Text>
+      <Heading level={3} size='sm' tv='base'>
+        {title}
+      </Heading>
+      <Text type='label' class='text-primary-base' size='sm' tv='base'>
+        {cite}
+      </Text>
+      <Text priority='secondary' class='line-clamp-2' size='sm' tv='base'>
+        {description}
+      </Text>
     </div>
   </Link>
 </article>

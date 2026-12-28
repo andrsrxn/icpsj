@@ -1,6 +1,9 @@
 ---
+import { Font } from 'astro:assets'
 import HrefLangs from '@/components/HrefLangs.astro'
+import IndexSchema from '@/components/schemas/IndexSchema.astro'
 import { COMPANY, SITE } from '@/consts'
+import { IMAGES } from '@/consts/media'
 import { getI18N } from '@/i18n'
 import { getLangFromUrl } from '@/i18n/utils'
 
@@ -16,8 +19,21 @@ export interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
-const { title, description, image = SITE.SEO.IMAGES.BANNER_SOCIAL } = Astro.props
+const { title, description, image = IMAGES.seo.bannerOg } = Astro.props
+
+const REGEX_THEME_COOKIE = /(?:^|;\s*)theme=(dark|light)(?:;|$)/u
 ---
+
+<script is:inline define:vars={{ REGEX_THEME_COOKIE }}>
+  ;(() => {
+    const match = document.cookie.match(REGEX_THEME_COOKIE)
+    const theme = match?.[1] === 'light' ? 'light' : 'dark'
+    const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
+    root.classList.toggle('light', theme === 'light')
+    root.style.colorScheme = theme
+  })()
+</script>
 
 <!-- Global Metadata -->
 <meta charset='utf-8' />
@@ -28,14 +44,21 @@ const { title, description, image = SITE.SEO.IMAGES.BANNER_SOCIAL } = Astro.prop
 <meta name='keywords' content={i18n.common.site.keywords} />
 
 <meta name='robots' content='index, follow' />
-<link rel='sitemap' href={SITE.SEO.FILES.SITEMAP} />
+<link rel='sitemap' href={SITE.files.sitemap} />
 
 <!-- Canonical/Alternate URL -->
 <link rel='canonical' href={canonicalURL} />
 <HrefLangs />
-<link rel='alternate' type='application/rss+xml' title={SITE.TITLE} href={`${Astro.site}rss.xml`} />
+<link
+  rel='alternate'
+  type='application/rss+xml'
+  title={COMPANY.name}
+  href={`${Astro.site}rss.xml`}
+/>
 
 <!-- Preload -->
+<Font cssVariable='--font-open-sans' preload />
+<Font cssVariable='--font-merriweather' preload />
 <slot name='preload' />
 
 <!-- Open Graph / Facebook -->
@@ -47,9 +70,9 @@ const { title, description, image = SITE.SEO.IMAGES.BANNER_SOCIAL } = Astro.prop
 <meta property='og:image:width' content='1200' />
 <meta property='og:image:height' content='630' />
 <meta property='og:image:alt' content={i18n.common.images.og} />
-<meta property='og:site_name' content={SITE.TITLE} />
+<meta property='og:site_name' content={COMPANY.name} />
 <meta property='og:locale' content={lang} />
-<meta property='og:country-name' content={COMPANY.ADDRESS.COUNTRY_CODE} />
+<meta property='og:country-name' content={COMPANY.address.countryCode} />
 
 <!-- Twitter -->
 <meta property='twitter:card' content='summary_large_image' />
@@ -59,35 +82,16 @@ const { title, description, image = SITE.SEO.IMAGES.BANNER_SOCIAL } = Astro.prop
 <meta property='twitter:image' content={new URL(image, Astro.url)} />
 
 <!-- Icons -->
-<link rel='apple-touch-icon' sizes='180x180' href={SITE.SEO.IMAGES.ICON.APPLE} />
-<link rel='icon' type='image/png' sizes='32x32' href={SITE.SEO.IMAGES.ICON.ICO_32} />
-<link rel='icon' type='image/png' sizes='16x16' href={SITE.SEO.IMAGES.ICON.ICO_16} />
-<link rel='icon' type='image/x-icon' href={SITE.SEO.IMAGES.ICON.ICO} />
-<link rel='mask-icon' href={SITE.SEO.IMAGES.ICON.SAFARI} color={SITE.SEO.COLOR_PRIMARY} />
+<link rel='apple-touch-icon' sizes='180x180' href={IMAGES.seo.icons.appleTouch} />
+<link rel='icon' type='image/svg+xml' href={IMAGES.seo.icons.svg} />
+<link rel='icon' type='image/x-icon' href={IMAGES.seo.icons.ico} />
 
 <!-- Config -->
-<meta name='theme-color' content={SITE.SEO.COLOR_PRIMARY} />
-<meta name='apple-mobile-web-app-title' content={SITE.TITLE_SHORT} />
-<meta name='application-name' content={SITE.TITLE_SHORT} />
-<meta name='msapplication-TileColor' content={SITE.SEO.COLOR_PRIMARY} />
-<meta name='msapplication-config' content={SITE.SEO.FILES.BROWSER_CONFIG} />
-<link rel='manifest' href={SITE.SEO.FILES.MANIFEST} />
-
-<meta
-  http-equiv='Content-Security-Policy'
-  content="
-    default-src 'self';
-    script-src 'self' 'unsafe-inline' https://www.youtube.com 'unsafe-inline';
-    style-src 'self' 'unsafe-inline';
-    object-src 'none';
-    img-src 'self' blob: data: https://i.ytimg.com https: 'unsafe-inline';
-    font-src 'self';
-    base-uri 'self';
-    frame-src 'self' https://www.youtube.com;
-    form-action 'self';
-    script-src-attr 'unsafe-inline';
-    upgrade-insecure-requests;"
-/>
+<meta name='theme-color' content={COMPANY.brand.color} />
+<meta name='apple-mobile-web-app-title' content={COMPANY.name} />
+<meta name='application-name' content={COMPANY.nameShort} />
+<link rel='manifest' href={SITE.files.manifest} />
 
 <!-- Schemas -->
+<IndexSchema />
 <slot name='schema' />

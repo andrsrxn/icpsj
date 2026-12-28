@@ -1,10 +1,10 @@
 ---
+import { IconClock } from '@andrsrxn/icons'
+import type { HTMLAttributes } from 'astro/types'
 import Text from '@/components/typography/Text.astro'
 import { getLangFromUrl } from '@/i18n/utils'
 import { formatTime } from '@/utils/dates'
 import { cn } from '@/utils/theme'
-import type { HTMLAttributes } from 'astro/types'
-import { Clock } from '@lucide/astro'
 
 const lang = getLangFromUrl(Astro.url)
 
@@ -21,16 +21,19 @@ const { title, description, day, time, icon: Icon, class: className, ...props } 
 <article
   {...props}
   class={cn(
-    'bg-surface shadow-sm rounded-base p-14 w-[300px] grid gap-6 relative overflow-hidden lg:hover:scale-104 transition-transform ease-base duration-base',
+    'bg-surface shadow-sm rounded-lg p-20 w-[300px] lg:w-[320px] min-h-[150px] flex flex-col gap-6 h-full relative overflow-hidden lg:hover:scale-104 transition-transform ease-base duration-base',
     className
   )}>
-  <Text type='label' class='text-primary-base' tablet='lg'>{title}</Text>
-  <Text priority='secondary' size='sm' tablet='base'>{description}</Text>
-  <Text class='inline-flex items-center gap-6 mt-10'
-    ><Clock class='size-icon-responsive text-icon-base-subtle' /> {formatTime({ time, lang })}</Text
-  >
+  <Text type='label' class='text-primary-base' tablet='lg'>
+    {title}
+  </Text>
+  <Text priority='secondary' size='sm' tablet='base' class='w-[90%]'>
+    {description}
+  </Text>
+  <Text class='inline-flex items-end gap-6 flex-1 mt-10'>
+    <IconClock className='size-icon-responsive mb-4 text-base-subtle' />{' '}
+    {formatTime({ time, lang })}
+  </Text>
 
-  <Icon
-    class='size-icon-base text-icon-primary absolute bottom-8 right-8 origin-bottom-right scale-175 opacity-10 pointer-events-none'
-  />
+  <Icon className='size-icon-base text-primary-base absolute bottom-12 right-12 origin-bottom-right scale-175 opacity-20 pointer-events-none' />
 </article>

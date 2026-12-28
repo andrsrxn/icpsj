@@ -1,0 +1,145 @@
+---
+import Trans from '@/components/Trans.astro'
+import Heading from '@/components/typography/Heading.astro'
+import Text from '@/components/typography/Text.astro'
+import { COMPANY } from '@/consts'
+import { getI18N } from '@/i18n'
+import { getLangFromUrl } from '@/i18n/utils'
+import RootLayout from '@/layouts/RootLayout.astro'
+import { formatDate } from '@/utils/dates'
+import { generateSiteTitle } from '@/utils/meta'
+
+const lang = getLangFromUrl(Astro.url)
+const i18n = getI18N({ currentLocale: lang })
+const t = i18n.terms.content
+const updatedDate = formatDate({ date: new Date('2026-12-27'), lang })
+---
+
+<RootLayout
+  title={generateSiteTitle(i18n.terms.meta.title)}
+  description={i18n.terms.meta.description}>
+  <main>
+    <section class='wrapper py-60 max-w-screen-lg'>
+      <div class='space-y-20'>
+        <Heading size='sm' tablet='base' desktop='lg'>
+          {i18n.terms.title}
+        </Heading>
+        <Text desktop='lg' priority='secondary'>
+          {i18n.terms.meta.description}
+        </Text>
+      </div>
+
+      <div class='grid gap-40 mt-60'>
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.acceptance.title}
+          </Heading>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.acceptance.p1.replace('{company}', COMPANY.nameLong)}>
+              <strong></strong>
+            </Trans>
+          </Text>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.acceptance.updated.replace('{date}', updatedDate)}>
+              <strong></strong>
+            </Trans>
+          </Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.purpose.title}
+          </Heading>
+          <Text priority='secondary'>{t.purpose.p1}</Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.allowedUse.title}
+          </Heading>
+          <Text priority='secondary'>{t.allowedUse.intro}</Text>
+          <ul class='list-disc pl-24 space-y-16 text-base-subtle'>
+            {t.allowedUse.items.map(item => (
+              <li>
+                <Text priority='secondary'>{item}</Text>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.intellectualProperty.title}
+          </Heading>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.intellectualProperty.p1.replace('{company}', COMPANY.nameLong)}>
+              <strong></strong>
+            </Trans>
+          </Text>
+          <Text priority='secondary'>{t.intellectualProperty.p2}</Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.forms.title}
+          </Heading>
+          <Text priority='secondary'>{t.forms.p1}</Text>
+          <Text priority='secondary'>{t.forms.p2}</Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.externalLinks.title}
+          </Heading>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.externalLinks.p1}>
+              <strong></strong>
+            </Trans>
+          </Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.liability.title}
+          </Heading>
+          <Text priority='secondary'>{t.liability.p1}</Text>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.liability.p2.replace('{company}', COMPANY.nameLong)}>
+              <strong></strong>
+            </Trans>
+          </Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.jurisdiction.title}
+          </Heading>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.jurisdiction.p1}>
+              <strong></strong>
+              <strong></strong>
+            </Trans>
+          </Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.changes.title}
+          </Heading>
+          <Text priority='secondary'>{t.changes.p1}</Text>
+        </article>
+
+        <article class='space-y-20'>
+          <Heading level={2} size='sm' tablet='base'>
+            {t.contact.title}
+          </Heading>
+          <Text priority='secondary'>
+            <Trans i18nKey={t.contact.p1.replace('{email}', COMPANY.emails.info)}>
+              <strong></strong>
+            </Trans>
+          </Text>
+        </article>
+      </div>
+    </section>
+  </main>
+</RootLayout>

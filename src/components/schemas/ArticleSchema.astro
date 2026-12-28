@@ -1,0 +1,72 @@
+---
+import JsonSchema from '@/components/schemas/JsonSchema.astro'
+import { COMPANY, SITE } from '@/consts'
+import { IMAGES } from '@/consts/media'
+import { getLangFromUrl } from '@/i18n/utils'
+
+interface Props {
+  title: string
+  description: string
+  createdAt: Date | string
+  updatedAt?: Date | string
+  imageSrc?: string
+  keywords?: string[]
+  section?: string
+  url?: string
+  type?: 'Article' | 'BlogPosting'
+}
+
+const {
+  title,
+  description,
+  createdAt,
+  updatedAt,
+  imageSrc,
+  keywords,
+  section,
+  url,
+  type = 'Article',
+} = Astro.props
+
+const lang = getLangFromUrl(Astro.url)
+const articleUrl = url ? new URL(url, SITE.url).href : new URL(Astro.url.pathname, SITE.url).href
+const imageUrl = new URL(imageSrc ?? IMAGES.seo.bannerOg, SITE.url).href
+const datePublished = new Date(createdAt).toISOString()
+const dateModified = new Date(updatedAt ?? createdAt).toISOString()
+const organizationId = `${SITE.url}/#organization`
+
+const content = {
+  '@context': 'https://schema.org',
+  '@type': type,
+  '@id': `${articleUrl}#article`,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': articleUrl,
+  },
+  headline: title,
+  description,
+  image: imageUrl,
+  datePublished,
+  dateModified,
+  inLanguage: lang,
+  author: {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: COMPANY.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: COMPANY.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL(IMAGES.logos.logo, SITE.url).href,
+    },
+  },
+  ...(section ? { articleSection: section } : {}),
+  ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+}
+---
+
+<JsonSchema schema={content} />

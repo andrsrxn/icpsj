@@ -1,8 +1,30 @@
-import { defaultLang, routes, showDefaultLang, ui, type Route } from '@/i18n/ui'
+import { defaultLang, type Route, routes, showDefaultLang, ui } from '@/i18n/ui'
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function getSegmentFromEntry(entry: unknown, fallback: string): string {
+  if (typeof entry === 'string') {
+    return entry
+  }
+  if (isRecord(entry)) {
+    if (typeof entry.index === 'string') {
+      return entry.index
+    }
+    const firstString = Object.values(entry).find((v): v is string => typeof v === 'string')
+    if (firstString) {
+      return firstString
+    }
+  }
+  return fallback
+}
 
 export function getLangFromUrl(url: URL) {
   const [, lang] = url.pathname.split('/')
-  if (lang in ui) return lang as keyof typeof ui
+  if (lang && lang in ui) {
+    return lang as keyof typeof ui
+  }
   return defaultLang
 }
 
@@ -14,143 +36,209 @@ export function useTranslations(lang: keyof typeof ui) {
 
 export function useTranslatedPath(lang: keyof typeof routes) {
   return function translatePath(path: string, l: keyof typeof routes = lang): string {
-    const pathParts = path.split('/').filter(part => part)
+    const normalizedPath = path.startsWith('/') ? path : `/${path}`
+    const pathParts = normalizedPath.split('/').filter(Boolean)
 
-    // Función recursiva para encontrar la traducción de la ruta
-    const getTranslation = (parts: string[], routeObj: Record<string, any>): string => {
-      if (parts.length === 0) return ''
-      const [currentPart, ...restParts] = parts
-      const translatedPart = Object.keys(routeObj).find(
-        key => routeObj[key] === currentPart || key === currentPart
-      )
-
-      if (translatedPart) {
-        const nextRouteObj = routeObj[translatedPart]
-
-        if (typeof nextRouteObj === 'string') {
-          return `/${nextRouteObj}${getTranslation(restParts, routeObj)}`
-        }
-        return `/${Object.values(nextRouteObj)[0]}${getTranslation(restParts, nextRouteObj)}`
-      }
-
-      // Retorna la parte sin traducir si no se encuentra
-      return `/${currentPart}${getTranslation(restParts, routeObj)}`
+    if (pathParts.length === 0) {
+      return !showDefaultLang && l === defaultLang ? '/' : `/${l}`
     }
 
-    const translatedPath = defaultLang !== l ? getTranslation(pathParts, routes[l]) : path
+    const targetRoutes = routes[l]
+    if (defaultLang === l || !targetRoutes) {
+      return !showDefaultLang && l === defaultLang ? normalizedPath : `/${l}${normalizedPath}`
+    }
 
+    const translateParts = (parts: string[], routeObj: Record<string, unknown>): string => {
+      const [currentPart, ...restParts] = parts
+      if (currentPart === undefined) {
+        return ''
+      }
+
+      const matchedKey = Object.keys(routeObj).find(
+        key => key === currentPart || routeObj[key] === currentPart
+      )
+
+      if (!matchedKey) {
+        return `/${currentPart}${translateParts(restParts, routeObj)}`
+      }
+
+      const entry = routeObj[matchedKey]
+
+      if (typeof entry === 'string') {
+        return `/${entry}${translateParts(restParts, routeObj)}`
+      }
+
+      if (isRecord(entry)) {
+        const currentSegment = getSegmentFromEntry(entry, currentPart)
+        const [nextPart, ...remainingParts] = restParts
+
+        if (nextPart !== undefined) {
+          const nestedKey = Object.keys(entry).find(
+            key => key !== 'index' && (key === nextPart || entry[key] === nextPart)
+          )
+
+          if (nestedKey) {
+            const nestedEntry = entry[nestedKey]
+            const nestedSegment = getSegmentFromEntry(nestedEntry, nextPart)
+            const nextScope = isRecord(nestedEntry) ? nestedEntry : entry
+            return `/${currentSegment}/${nestedSegment}${translateParts(remainingParts, nextScope)}`
+          }
+        }
+
+        return `/${currentSegment}${translateParts(restParts, entry)}`
+      }
+
+      return `/${currentPart}${translateParts(restParts, routeObj)}`
+    }
+
+    const translatedPath = translateParts(pathParts, targetRoutes)
     return !showDefaultLang && l === defaultLang ? translatedPath : `/${l}${translatedPath}`
   }
 }
 
 export function translateRoute(pathname: string): string {
-  const pathParts = pathname.split('/').filter(part => part !== '') // Dividir y eliminar partes vacías
-  const langPrefix = pathParts[1] // Obtener el prefijo de idioma, si existe
+  const pathParts = pathname.split('/').filter(Boolean)
+  const [langPrefix] = pathParts
 
-  // Verificar si hay un prefijo de idioma y si es diferente al idioma por defecto
-  if (langPrefix && langPrefix !== defaultLang && Object.keys(routes).includes(langPrefix)) {
-    let currentObject: any = routes[langPrefix]
-    let translatedParts: string[] = []
+  if (langPrefix && langPrefix !== defaultLang && Object.hasOwn(routes, langPrefix)) {
+    const langRoutes = routes[langPrefix]
+    if (!langRoutes) {
+      return pathname
+    }
 
-    // Iterar sobre las partes de la ruta y traducirlas si es posible
-    for (let i = 2; i < pathParts.length; i++) {
+    let currentObject: Record<string, unknown> = langRoutes
+    const translatedParts: string[] = []
+
+    for (let i = 1; i < pathParts.length; i++) {
       const part = pathParts[i]
-      if (currentObject[part]) {
-        const translation =
-          typeof currentObject[part] === 'object' ? routes[defaultLang][part] : currentObject[part]
+      if (part === undefined) {
+        continue
+      }
 
-        translatedParts.push(translation)
-        currentObject = currentObject[part] // Avanzar al siguiente nivel
+      const matchedKey = Object.keys(currentObject).find(
+        key => key === part || currentObject[key] === part
+      )
+
+      if (matchedKey) {
+        const currentValue = currentObject[matchedKey]
+        if (typeof currentValue === 'string') {
+          if (matchedKey !== 'index') {
+            translatedParts.push(matchedKey)
+          }
+        } else if (isRecord(currentValue)) {
+          translatedParts.push(matchedKey)
+          currentObject = currentValue
+        } else {
+          translatedParts.push(part)
+        }
       } else {
-        // Si no hay traducción disponible, mantener la parte original
         translatedParts.push(part)
       }
     }
 
-    // Reconstruir la ruta traducida
-    const translatedPath = `/${translatedParts.join('/')}`
-    return translatedPath
+    return translatedParts.length > 0 ? `/${translatedParts.join('/')}` : '/'
   }
 
-  // Si la ruta está en español o no tiene prefijo, devolverla como está
   return pathname
 }
 
-export function getRouteFromUrl(url: URL): Route | undefined {
-  const pathname = new URL(url).pathname
-  const parts = pathname?.split('/')
-  parts.shift()
-  const path = parts[parts.length - 1]
+export function getRouteFromUrl(url: URL | string): Route | undefined {
+  const parsedUrl = typeof url === 'string' ? new URL(url, 'http://localhost') : url
+  const parts = parsedUrl.pathname.split('/').filter(Boolean)
+  const lastPart = parts.at(-1)
 
-  if (path === undefined) {
+  if (lastPart === undefined) {
     return undefined
   }
 
-  const currentLang = getLangFromUrl(url)
+  const currentLang = getLangFromUrl(parsedUrl)
 
   if (defaultLang === currentLang) {
-    const route = Object.values(routes)[0]
-    const translatedRoute = route[parts[0]]
-
-    if (typeof translatedRoute === 'object') {
-      if (translatedRoute.index === path) return '/' + translatedRoute.index
-
-      for (const key in translatedRoute) {
-        if (typeof key !== 'object' && translatedRoute[key] === path)
-          return '/' + translatedRoute.index + '/' + translatedRoute[key]
-
-        for (const key2 in translatedRoute[key]) {
-          if (typeof key !== 'object' && translatedRoute[key][key2] === path)
-            return '/' + translatedRoute.index + '/' + translatedRoute[key][key2]
-        }
-      }
+    const defaultRoutes = routes[defaultLang]
+    if (!defaultRoutes) {
+      return undefined
     }
 
-    return route[path] !== undefined ? '/' + route[path] : parts[0]
-  }
+    const firstPart = parts[0] ?? ''
+    const translatedRoute = defaultRoutes[firstPart]
 
-  type NestedObject = { [key: string]: any }
+    if (isRecord(translatedRoute)) {
+      const indexSegment = typeof translatedRoute.index === 'string' ? translatedRoute.index : ''
 
-  function findKeyByValue(
-    obj: NestedObject,
-    value: string,
-    isFirstCall: boolean = true
-  ): string | undefined {
-    for (const key in obj) {
-      if (isFirstCall) {
-        if (typeof obj[key] === 'object' && obj[key].index !== parts[1]) {
-          continue
+      if (indexSegment === lastPart) {
+        return `/${indexSegment}`
+      }
+
+      for (const key in translatedRoute) {
+        const value = translatedRoute[key]
+        if (typeof value === 'string' && value === lastPart) {
+          return `/${indexSegment}/${value}`
+        }
+
+        if (isRecord(value)) {
+          const nestedIndex = typeof value.index === 'string' ? value.index : ''
+          if (nestedIndex === lastPart) {
+            return `/${indexSegment}/${nestedIndex}`
+          }
+          for (const key2 in value) {
+            const nestedValue = value[key2]
+            if (typeof nestedValue === 'string' && nestedValue === lastPart) {
+              return `/${indexSegment}/${nestedValue}`
+            }
+          }
         }
       }
-      if (
-        typeof obj[key] === 'object' &&
-        obj[key] !== null
-        // (obj[key].index === parts[1] || obj[key].index === parts[2])
-      ) {
-        const result = findKeyByValue(obj[key], value, false)
-        if (result !== undefined) {
-          if (
-            result === path ||
-            result === '' ||
-            !parts.includes(obj[key][result]?.index ? obj[key][result].index : obj[key][result])
-          ) {
+
+      return indexSegment ? `/${indexSegment}` : `/${firstPart}`
+    }
+
+    const directRoute = defaultRoutes[lastPart]
+    return typeof directRoute === 'string' ? `/${directRoute}` : `/${firstPart}`
+  }
+
+  function findKeyByValue(
+    obj: Record<string, unknown>,
+    value: string,
+    isFirstCall = true
+  ): string | undefined {
+    for (const key in obj) {
+      const entry = obj[key]
+      if (isFirstCall && isRecord(entry) && entry.index !== parts[1]) {
+        continue
+      }
+      if (isRecord(entry)) {
+        const result = findKeyByValue(entry, value, false)
+        if (result !== undefined && result !== '') {
+          const nestedEntry = entry[result]
+          const nestedTarget =
+            isRecord(nestedEntry) && typeof nestedEntry.index === 'string'
+              ? nestedEntry.index
+              : typeof nestedEntry === 'string'
+                ? nestedEntry
+                : undefined
+
+          if (result === value || nestedTarget === undefined || !parts.includes(nestedTarget)) {
             return key
           }
 
-          return key + '/' + result
+          return `${key}/${result}`
         }
-      } else if (obj[key] === value) {
-        return key !== 'index' ? key : ''
+        if (isFirstCall && entry.index === parts[1]) {
+          return key
+        }
+      } else if (entry === value) {
+        return key === 'index' ? '' : key
       }
     }
-    return ''
+
+    return undefined
   }
 
-  const reversedKey = findKeyByValue(routes[currentLang], path)
-
-  if (reversedKey !== undefined) {
-    return '/' + reversedKey
+  const currentLangRoutes = routes[currentLang]
+  if (!currentLangRoutes) {
+    return undefined
   }
 
-  return undefined
+  const reversedKey = findKeyByValue(currentLangRoutes, lastPart)
+  return reversedKey === undefined ? undefined : `/${reversedKey}`
 }

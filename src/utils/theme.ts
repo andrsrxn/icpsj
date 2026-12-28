@@ -1,32 +1,88 @@
 import clsx from 'clsx'
-import { extendTailwindMerge, type ClassNameValue } from 'tailwind-merge'
-import tw from '../../tailwind.config'
+import { type ClassNameValue, extendTailwindMerge } from 'tailwind-merge'
 
 const twMerge = extendTailwindMerge({
-  override: {
-    theme: {
-      borderRadius: Object.keys(tw.theme.borderRadius).map(k => k),
-      borderWidth: Object.keys(tw.theme.borderWidth).map(k => k),
-      colors: [
-        ...Object.keys(tw.theme.colors).map(k => k),
-        ...Object.keys(tw.theme.textColor).map(k => k)
-      ],
-      borderColor: [
-        ...Object.keys(tw.theme.borderColor).map(k => k),
-        ...Object.keys(tw.theme.outlineColor).map(k => k),
-        ...Object.keys(tw.theme.ringColor).map(k => k)
-      ],
-      spacing: Object.keys(tw.theme.spacing).map(k => k)
-    }
-  },
   extend: {
     theme: {
-      opacity: Object.keys(tw.theme.extend.opacity).map(k => k),
-      margin: Object.keys(tw.theme.extend.margin).map(k => k),
-      colors: [...Object.keys(tw.theme.extend.backgroundColor).map(k => k)]
-    }
-  }
+      breakpoint: ['mobile-sm', 'mobile-base', 'tablet', 'laptop', 'desktop', 'display'],
+      spacing: ['icon-sm', 'icon-base', 'icon-lg', 'icon-responsive'],
+      font: ['heading', 'body', 'mono', 'inherit'],
+      text: [
+        'body-inherit',
+        'body-xs',
+        'body-sm',
+        'body-base',
+        'body-lg',
+        'body-xl',
+
+        'label-inherit',
+        'label-xs',
+        'label-sm',
+        'label-base',
+        'label-lg',
+        'label-xl',
+        'label-2xl',
+        'label-3xl',
+        'label-4xl',
+        'label-5xl',
+
+        'heading-6-sm',
+        'heading-6-base',
+        'heading-6-lg',
+        'heading-5-sm',
+        'heading-5-base',
+        'heading-5-lg',
+        'heading-4-sm',
+        'heading-4-base',
+        'heading-4-lg',
+        'heading-3-sm',
+        'heading-3-base',
+        'heading-3-lg',
+        'heading-2-sm',
+        'heading-2-base',
+        'heading-2-lg',
+        'heading-2-display-md',
+        'heading-2-display-lg',
+        'heading-1-sm',
+        'heading-1-base',
+        'heading-1-lg',
+        'heading-1-display-md',
+        'heading-1-display-lg',
+      ],
+      color: [
+        'base',
+        'base-hover',
+        'base-active',
+        'base-subtle',
+        'base-subtle-hover',
+        'base-subtle-active',
+        'base-subtler',
+        'base-subtler-hover',
+        'base-subtler-active',
+        'base-inverted',
+        'base-inverted-hover',
+        'base-inverted-active',
+        'base-subtle-inverted',
+        'base-subtler-inverted',
+        'selectable',
+        'selectable-hover',
+        'selectable-active',
+        'selected-inverted',
+        'selected-inverted-hover',
+        'selected-inverted-active',
+      ],
+      radius: ['none', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl'],
+      shadow: ['sm', 'base', 'lg', 'xl', '2xl', 'overflow'],
+      'drop-shadow': ['sm', 'base', 'lg', 'xl', '2xl', 'overflow'],
+      'text-shadow': ['sm', 'base', 'lg', 'xl', '2xl'],
+      leading: ['xs', 'sm', 'base', 'heading', 'body'],
+      tracking: ['heading', 'body'],
+      ease: ['ease', 'effect'],
+      animate: ['collapsible-down', 'collapsible-up', 'accordion-down', 'accordion-up', 'shake'],
+    },
+  },
 })
+
 export function cn(...inputs: ClassNameValue[]) {
   return twMerge(clsx(inputs))
 }

@@ -14,12 +14,12 @@
       "prayer": "Prayer",
       "privacy": "Privacy Policy",
       "terms": "Terms and Conditions",
-      "cookies": "Cookies Policy",
       "contact": "Contact"
     },
     "actions": {
       "backToHome": "Back to home",
       "moreDetails": "See more details",
+      "seeSchedule": "See Schedule",
       "readFullChapter": "Read full chapter",
       "cancel": "Cancel",
       "share": "Share",
@@ -34,10 +34,13 @@
       "visit": "Visit",
       "send": "Send",
       "goToChat": "Go to Chat",
-      "seeChannel": "See Channel",
+
       "seeProfile": "See Profile",
       "seeContactMethods": "See contact methods",
-      "search": "Search"
+      "seeOtherContactMethods": "See other contact methods",
+      "search": "Search",
+      "changeLanguage": "Change Language",
+      "changeTheme": "Change Theme"
     },
     "form": {
       "search": {
@@ -77,7 +80,7 @@
         }
       },
       "termsAndPrivacy": {
-        "label": "i have read and accepted the <0>Privacy Policy</0> and the <1>Terms and Conditions</1> of the web site"
+        "label": "I and accepted the <0>Privacy Policy</0> and the <1>Terms and Conditions</1> of the web site"
       }
     },
     "images": {
@@ -97,9 +100,11 @@
       }
     },
     "labels": {
-      "topic": "Tema",
+      "lightTheme": "Light Theme",
+      "darkTheme": "Dark Theme",
+      "topic": "Topic",
       "optional": "Optional",
-      "value": "Valor",
+      "value": "Value",
       "generalPastor": "General Pastor",
       "popularTags": "Popular Tags",
       "soon": "Soon",
@@ -124,12 +129,39 @@
     "title": "Page not found",
     "description": "The requested page is not available"
   },
+  "error": {
+    "title": "Internal server error",
+    "description": "An unexpected error occurred. We apologize for the inconvenience. Please try again later."
+  },
   "home": {
     "sections": {
-      "services": {
-        "title": "Latest Service",
-        "description": "Don't miss any sermon, visit our <0>YouTube channel</0> and learn from all the shared topics."
+      "work": {
+        "title": "Serving with purpose",
+        "description": "We accompany each person and family for the spiritual care in our community.",
+        "areas": {
+          "preach": {
+            "title": "Preaching & Teaching",
+            "description": "Faithful study of the Scriptures to strengthen daily faith."
+          },
+          "families": {
+            "title": "Family Discipleship",
+            "description": "Biblical guidance at home to grow together in Christ."
+          },
+          "social": {
+            "title": "Social Services and Assistance",
+            "description": "Practical, compassionate support for those in need."
+          },
+          "evangelism": {
+            "title": "Evangelism & Missions",
+            "description": "Bringing the gospel message to both urban and rural communities."
+          },
+          "advice": {
+            "title": "Counseling & Emotional Health",
+            "description": "Spiritual guidance and caring support through difficult times."
+          }
+        }
       },
+
       "schedule": {
         "title": "Schedule"
       },
@@ -160,28 +192,28 @@
       },
       "church": {
         "title": "Serving since 2021",
-        "description": "We have been serving the community since 2021, sharing the message of hope and love of Jesus Christ.",
+        "description": "\"Do not merely listen to the word, and so deceive yourselves. Do what it says.\" -James 1:22.",
         "history": {
-          "title": "History",
-          "description_1": "The Church was founded on January 10, 2021, with the mission of spreading the message of hope and love of Jesus Christ to the community, and since then we have been growing and serving the community.",
-          "description_2": "Since then, we have been growing and serving the community, and we are committed to continue spreading the message of hope and love of Jesus Christ to more people."
+          "title": "About",
+          "description_1": "We are an online Christian church, formed by believers who follow Jesus Christ as Lord and Savior. We gather through digital means to preach the Word of God.",
+          "description_2": "Since 2021, we have been a space for spiritual support for those seeking a deeper relationship with God."
         },
         "mision": {
           "title": "Mission",
-          "description": "To spread the message of hope and love of Jesus Christ to the community."
+          "description": "To bring the gospel to every person, no matter where they are, and form disciples firm in the way of God."
         },
         "vision": {
           "title": "Vision",
-          "description": "To be a church that transforms lives through the love of Jesus Christ."
+          "description": "To be a church that transforms lives through the love of God."
         },
         "values": {
           "title": "Values",
-          "description": "These are the values that guide our church",
-          "value_1": "First the Kingdom of God",
-          "value_2": "Love God and neighbor",
-          "value_3": "Honesty and integrity",
-          "value_4": "Respect and tolerance",
-          "value_5": "Love and compassion"
+          "description": "These are the values that guide our church.",
+          "value_1": "The Kingdom of God first.",
+          "value_2": "Love for God and neighbor.",
+          "value_3": "Honesty and integrity.",
+          "value_4": "Respect and tolerance.",
+          "value_5": "Service and compassion."
         },
         "location": {
           "title": "Location"
@@ -200,7 +232,7 @@
   "prayer": {
     "title": "Request Prayer",
     "meta": {
-      "title": "We can support you in prayer",
+      "title": "Request Prayer",
       "description": "Together as brothers and sisters, we can support you in prayer according to the situation you are facing."
     }
   },
@@ -214,38 +246,30 @@
       "monday": {
         "day": "Monday",
         "titleShort": "Prayer Service",
-        "topic": "Knowing the Lord",
-        "cite": "John 1:12",
         "title": "Monday Prayer",
-        "description": "Focused on presenting prayers before the Lord."
+        "description": "Focused on presenting requests before the Lord."
       },
-      "wednesday": {
-        "day": "Wednesday",
-        "titleShort": "Pastoral Visit",
-        "title": "Wednesday Pastoral Visit",
-        "description": "Personal meeting and prayer with families."
+      "saturday": {
+        "day": "Saturday",
+        "titleShort": "Family Discipleship",
+        "title": "Saturdays of Discipleship",
+        "description": "Personal meetings and prayer with families."
       },
       "thursday": {
         "day": "Thursday",
         "titleShort": "Bible Study",
-        "topic": "Knowing the Lord",
-        "cite": "John 1:12",
         "title": "Thursday Bible Study",
-        "description": "Learning and drawing closer to the Lord through His word."
+        "description": "In-depth studies on specific topics."
       },
       "friday": {
         "day": "Friday",
         "titleShort": "Bible Study",
-        "topic": "Knowing the Lord",
-        "cite": "John 1:12",
         "title": "Friday Bible Study",
-        "description": "Studying specific books of the Word."
+        "description": "In-depth studies of a book of the Bible."
       },
       "sunday": {
         "day": "Sunday",
         "titleShort": "General Service",
-        "topic": "Knowing the Lord",
-        "cite": "John 1:12",
         "title": "Sunday General Service",
         "description": "Sunday worship with all brethren."
       }
@@ -258,39 +282,25 @@
       "description": "Dozens of topics to delve into the Word and discover the mysteries of the Kingdom of Heaven"
     }
   },
-  "quiz": {
-    "title": "Quiz",
-    "meta": {
-      "title": "Quiz",
-      "description": ""
-    }
-  },
+
   "resources": {
     "title": "Resources",
     "meta": {
       "title": "Resources",
-      "description": "Access downloadable biblical resources and materials to facilitate your learning."
+      "description": "Access biblical resources and materials to facilitate your learning process."
     },
     "sections": {
       "lecture": {
-        "description": "Tools for reading the bible anaywhere",
+        "description": "Tools for reading and studying the bible anywhere",
         "title": "Reading",
         "esword": "Read and study the Bible offline",
         "brc": "Bible references by verse and chapter",
         "bg": "Read and study the Bible online",
-        "openlp": "Presentations for sermons and teachings"
-      },
-      "versions": {
-        "title": "Bible Versions",
-        "description": "Spanish versions to add to E-Sword"
-      },
-      "comments": {
-        "title": "Commentaries",
-        "description": "Spanish commentaries to add to E-Sword"
-      },
-      "dictionaries": {
-        "title": "Dictionaries",
-        "description": "Spanish dictionaries to add to E-Sword"
+        "openlp": "Presentations for sermons and teachings",
+        "hosanna": "Bible in text and dramatized audio in hundreds of languages",
+        "bibliaTodo": "Bible curiosities and amazing facts to study and share",
+        "stepBible": "Reading and research with original texts, vocabulary, dictionary, and more",
+        "openBible": "Bible maps and images to know where each book takes place"
       }
     }
   },
@@ -306,6 +316,131 @@
     "meta": {
       "title": "Devotionals",
       "description": "Read and meditate daily through a devotional that will bring you closer and closer to the Lord."
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "Learn how we protect your data and your privacy"
+    },
+    "content": {
+      "controller": {
+        "title": "1. Data Controller",
+        "p1": "The data controller for the personal information collected on this website is <0>{company}</0>, located at <1>{address}</1>. For any questions, requests, or to exercise your privacy rights, you can write to us at <2>{email}</2>.",
+        "updated": "Last updated: <0>{date}</0>."
+      },
+      "dataCollected": {
+        "title": "2. Personal Data We Collect",
+        "intro": "We only collect the information you voluntarily choose to provide through our forms and the minimal technical data required for basic site operation and analytics:",
+        "items": [
+          "<0>Prayer request form:</0> name of the person submitting the request, name of the person being prayed for, prayer reason, email address, phone number (optional), and the prayer request message.",
+          "<0>Contact form:</0> name, email address, and message.",
+          "<0>Technical and browsing data:</0> IP address, user agent (browser and device), pages visited, and other basic technical data processed by our hosting and analytics provider."
+        ]
+      },
+      "purpose": {
+        "title": "3. Purpose of Using Information",
+        "intro": "We use your data exclusively for the following purposes:",
+        "items": [
+          "To receive, read, and provide pastoral follow-up for prayer requests submitted by the congregation or visitors.",
+          "To respond to inquiries, messages, and requests sent through the contact form.",
+          "To maintain the security, stability, and technical performance of the website.",
+          "To obtain general, aggregated site usage metrics to improve our studies and content."
+        ]
+      },
+      "providers": {
+        "title": "4. Form Processing and Third-Party Providers",
+        "intro": "We do not sell, rent, or trade your personal information. To operate the site technically, we use the following third-party services:",
+        "items": [
+          "<0>Resend (form delivery):</0> data entered in the prayer and contact forms is processed by Resend solely to deliver it to the church's official email address <1>({email})</1>.",
+          "<0>Vercel Analytics (cookieless statistics):</0> we use Vercel Analytics to understand overall performance and site visits. This service does not use tracking cookies or collect persistent cross-site identifiers; it only processes basic technical information such as IP address, user agent, and aggregated navigation metrics."
+        ]
+      },
+      "social": {
+        "title": "5. Social Media Sharing Features",
+        "p1": "Our site includes buttons and links so you can share public content, such as Bible verses (text only) and study posts, through: <0>Telegram, Threads, TikTok, Facebook, Twitter (X), email, and WhatsApp</0>.",
+        "p2": "When you click any of these options, you will be directed to the external service or your corresponding app will open. From that moment on, the processing of your data (including IP address or account information) is governed exclusively by each platform's privacy policy. We do not automatically send your form data to these networks."
+      },
+      "cookies": {
+        "title": "6. Cookies and Local Storage",
+        "p1": "This website does not use advertising or tracking cookies. We only use minimal technical storage (such as your light or dark theme preference) necessary to provide a better reading experience."
+      },
+      "retention": {
+        "title": "7. Data Retention",
+        "p1": "Messages sent through the prayer and contact forms may be retained for a maximum period of <0>one (1) year</0> from receipt in order to provide pastoral or administrative follow-up. After that period, or earlier if you request it, they will be deleted from our email inboxes."
+      },
+      "rights": {
+        "title": "8. Your Rights (Access, Rectification, and Deletion)",
+        "p1": "In accordance with applicable principles in the Republic of Guatemala and our privacy practices, you have the right to request access to the personal data you have provided to us, request its correction, or request its deletion at any time.",
+        "p2": "To exercise any of these rights, send an email to <0>{email}</0> stating your name, the email address used in the form, and the details of your request. We will address your request within a reasonable timeframe."
+      },
+      "changes": {
+        "title": "9. Changes to This Policy",
+        "p1": "We may update this privacy policy periodically to reflect changes in how the site operates or in the services we use. Any modifications will be published on this same page with their corresponding update date."
+      },
+      "contact": {
+        "title": "10. Contact",
+        "p1": "If you have questions about this privacy policy, you can reach us at <0>{email}</0>."
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms and Conditions",
+    "meta": {
+      "title": "Terms and Conditions",
+      "description": "Learn about the terms and conditions of use of our website"
+    },
+    "content": {
+      "acceptance": {
+        "title": "1. Acceptance of Terms",
+        "p1": "By accessing and using the website of <0>{company}</0> (hereinafter, \"the Site\"), you agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, we ask that you do not use the Site.",
+        "updated": "Last updated: <0>{date}</0>."
+      },
+      "purpose": {
+        "title": "2. Purpose of the Site",
+        "p1": "The Site is strictly for informational, educational, and spiritual purposes. Here we share Bible studies, devotionals, service schedules, resources, and contact and prayer channels for the congregation and visitors."
+      },
+      "allowedUse": {
+        "title": "3. Permitted Use",
+        "intro": "You agree to use the Site respectfully and in accordance with the law. In particular, you must not:",
+        "items": [
+          "Submit false, offensive, defamatory information, or content that infringes third-party rights through the contact or prayer forms.",
+          "Attempt unauthorized access to the Site's systems, servers, or code, or interfere with its normal operation.",
+          "Use the content or forms to send spam, unsolicited advertising, or for commercial purposes without prior authorization."
+        ]
+      },
+      "intellectualProperty": {
+        "title": "4. Intellectual Property and Content Use",
+        "p1": "Unless otherwise stated (such as Bible quotations or properly credited third-party resources), the texts, studies, devotionals, designs, and other published materials belong to <0>{company}</0>.",
+        "p2": "You may read, download, and share our studies and verses for personal, devotional, or small-group use, provided it is non-commercial and the original source is acknowledged. Any commercial reproduction or substantial modification requires written permission."
+      },
+      "forms": {
+        "title": "5. Prayer and Contact Forms",
+        "p1": "By submitting a prayer request or contact message, you confirm that you have the authority to share the entered information and agree that the church may process it in accordance with our Privacy Policy.",
+        "p2": "Submitting a form does not guarantee an immediate response, nor does it constitute professional legal, medical, or psychological advice. In emergencies, please contact the appropriate local services in Guatemala."
+      },
+      "externalLinks": {
+        "title": "6. External Links and Social Media",
+        "p1": "The Site includes buttons to share verses and studies on external platforms such as <0>Telegram, Threads, TikTok, Facebook, Twitter (X), email, and WhatsApp</0>. We do not control the content, availability, or policies of these third-party services, so their use is at your own risk and subject to their own terms."
+      },
+      "liability": {
+        "title": "7. Disclaimer of Warranties and Limitation of Liability",
+        "p1": "We strive to keep the Site's information up to date and the service available at all times, but we do not guarantee uninterrupted access or freedom from technical errors. Content is provided \"as is\" for spiritual and informational purposes.",
+        "p2": "To the fullest extent permitted by law, <0>{company}</0> shall not be liable for direct or indirect damages arising from the use or inability to use the Site."
+      },
+      "jurisdiction": {
+        "title": "8. Governing Law and Jurisdiction",
+        "p1": "These Terms and Conditions are governed by and construed in accordance with the laws in force in the <0>Republic of Guatemala</0>. Any dispute related to the use of the Site shall be submitted to the competent courts of <1>Guatemala City</1>."
+      },
+      "changes": {
+        "title": "9. Changes to These Terms",
+        "p1": "We may modify these Terms and Conditions at any time to reflect changes to the Site or our activities. Updates will take effect upon publication on this page with the new update date."
+      },
+      "contact": {
+        "title": "10. Contact",
+        "p1": "If you have questions about these Terms and Conditions, you can reach us at <0>{email}</0>."
+      }
     }
   }
 }

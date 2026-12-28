@@ -1,10 +1,11 @@
 ---
-import { cn } from '@/utils/theme'
 import type { HTMLAttributes } from 'astro/types'
+import { cn } from '@/utils/theme'
 
 interface Props extends HTMLAttributes<'em'> {}
 const { class: className, ...props } = Astro.props
 ---
 
-<em class={cn('text-inherit text-body-inherit font-body italic', className)} {...props}><slot /></em
->
+<em class={cn('text-inherit text-body-inherit font-body italic', className)} {...props}>
+  <slot />
+</em>

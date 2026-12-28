@@ -14,12 +14,14 @@
       "prayer": "Oración",
       "privacy": "Política de Privacidad",
       "terms": "Términos y Condiciones",
-      "cookies": "Política de Cookies",
       "contact": "Contacto"
     },
     "actions": {
+      "changeLanguage": "Cambiar idioma",
+      "changeTheme": "Cambiar tema",
       "backToHome": "Volver al inicio",
       "moreDetails": "Ver más detalles",
+      "seeSchedule": "Ver horarios",
       "readFullChapter": "Leer capítulo completo",
       "cancel": "Cancelar",
       "share": "Compartir",
@@ -34,9 +36,10 @@
       "visit": "Visitar",
       "send": "Enviar",
       "goToChat": "Ir al Chat",
-      "seeChannel": "Ver Canal",
+
       "seeProfile": "Ver Perfil",
       "seeContactMethods": "Ver métodos de contacto",
+      "seeOtherContactMethods": "Ver otros métodos de contacto",
       "search": "Buscar"
     },
     "form": {
@@ -81,7 +84,6 @@
       }
     },
     "images": {
-      "rest": "TODO",
       "og": "Logo principal con representación de iglesia adorando",
       "avatarCard": "Representación de la fotografía",
       "verseModal": "Imágen generada con el versículo en la parte superior y el logo de la iglesia en la parte inferior"
@@ -98,6 +100,8 @@
       }
     },
     "labels": {
+      "lightTheme": "Tema Claro",
+      "darkTheme": "Tema Oscuro",
       "topic": "Tema",
       "optional": "Opcional",
       "value": "Valor",
@@ -125,12 +129,39 @@
     "title": "Página no encontrada",
     "description": "La página que solicitaste no se encuentra disponible"
   },
+  "error": {
+    "title": "Error del servidor",
+    "description": "Ocurrió un error inesperado. Disculpa la molestia. Por favor intenta más tarde."
+  },
   "home": {
     "sections": {
-      "services": {
-        "title": "Último Servicio",
-        "description": "No te pierdas ninguna prédica, visita nuestro <0>canal de YouTube</0> y aprende de  todos los temas compartidos"
+      "work": {
+        "title": "Sirviendo con Propósito",
+        "description": "Acompañamos a cada persona y familia para el cuidado espiritual en nuestra comunidad.",
+        "areas": {
+          "preach": {
+            "title": "Predicación y Enseñanza",
+            "description": "Estudio fiel de las Escrituras para fortalecer la fe diaria."
+          },
+          "families": {
+            "title": "Discipulados Familiares",
+            "description": "Acompañamiento bíblico en el hogar para crecer juntos en Cristo."
+          },
+          "social": {
+            "title": "Servicios y Asistencia Social",
+            "description": "Apoyo práctico y solidario a quienes atraviesan necesidad."
+          },
+          "evangelism": {
+            "title": "Evangelismo y Misiones",
+            "description": "Llevamos el mensaje del evangelio a la comunidad urbana y rural."
+          },
+          "advice": {
+            "title": "Consejería y Salud Emocional",
+            "description": "Orientación espiritual y escucha cercana en momentos difíciles."
+          }
+        }
       },
+
       "schedule": {
         "title": "Horarios"
       },
@@ -161,28 +192,28 @@
       },
       "church": {
         "title": "Sirviendo desde 2021",
-        "description": "Hemos estado sirviendo a la comunidad desde 2021, compartiendo el mensaje de esperanza y amor de Jesucristo.",
+        "description": "\"Sed hacedores de la palabra, y no tan solamente oidores...\" -Santiago 1:22 RV60",
         "history": {
-          "title": "Historia",
-          "description_1": "La Iglesia fue fundada el 10 de enero de 2021, con la misión de difundir el mensaje de esperanza y amor de Jesucristo a la comunidad, y desde entonces hemos estado creciendo y sirviendo a la comunidad.",
-          "description_2": "Desde entonces, hemos estado creciendo y sirviendo a la comunidad, y estamos comprometidos a continuar difundiendo el mensaje de esperanza y amor de Jesucristo a más personas."
+          "title": "Acerca de",
+          "description_1": "Somos una iglesia cristiana en línea, formada por creyentea que siguen a Jesucristo como Señor y Salvador. Nos reunimos a través de medios digitales para predicar la Palabra de Dios.",
+          "description_2": "Desde el 2021, hemos sido un espacio de acompañamiento espiritual para quienes buscan una relación más profunda con Dios."
         },
         "mision": {
           "title": "Misión",
-          "description": "Difundir el mensaje de esperanza y amor de Jesucristo a la comunidad."
+          "description": "Llevar el evangelio a toda persona, sin importar dónde esté, y format discípulos firmes en el camino de Dios."
         },
         "vision": {
           "title": "Visión",
-          "description": "Ser una iglesia que transforma vidas a través del amor de Jesucristo."
+          "description": "Ser una iglesia que transforma vidas a través del amor de Dios."
         },
         "values": {
           "title": "Valores",
-          "description": "Estos son los valores que guían a nuestra iglesia",
-          "value_1": "Primero el Reino de Dios",
-          "value_2": "Amar a Dios y al prójimo",
-          "value_3": "Honestidad e integridad",
-          "value_4": "Respeto y tolerancia",
-          "value_5": "Amor y compasión"
+          "description": "Estos son los valores que guían a nuestra iglesia.",
+          "value_1": "Primero el Reino de Dios.",
+          "value_2": "Amor a Dios y al prójimo.",
+          "value_3": "Honestidad e integridad.",
+          "value_4": "Respeto y tolerancia.",
+          "value_5": "Servicio y compasión."
         },
         "location": {
           "title": "Ubicación"
@@ -201,7 +232,7 @@
   "prayer": {
     "title": "Solicitar Oración",
     "meta": {
-      "title": "Podemos apoyarte en oración",
+      "title": "Solicitar Oración",
       "description": "Juntos como hermanos podemos apoyarte en oración según la situación en la que te encuentres"
     }
   },
@@ -215,40 +246,33 @@
       "monday": {
         "day": "Lunes",
         "titleShort": "Culto de Oración",
-        "topic": "Conocer al Señor",
-        "cite": "Juan 1:12",
         "title": "Lunes de Oración",
-        "description": "Enfocados en poner las oraciones delante del Señor"
+        "description": "Enfocados en poner las peticiones delante del Señor."
       },
-      "wednesday": {
-        "day": "Miércoles",
-        "titleShort": "Visita Pastoral",
-        "title": "Miércoles Visita Pastoral",
-        "description": "Encuentro personal y oración con familias"
-      },
+
       "thursday": {
         "day": "Jueves",
-        "titleShort": "Estudios Bíblicos",
-        "topic": "Conocer al Señor",
-        "cite": "Juan 1:12",
+        "titleShort": "Estudio Bíblico",
         "title": "Jueves de Estudios Bíblicos",
-        "description": "Conociendo y acercándose al Señor con la palabra"
+        "description": "Estudios en profundidad acerca de un tema específico."
       },
       "friday": {
         "day": "Viernes",
-        "titleShort": "Estudios Bíblicos",
-        "topic": "Conocer al Señor",
-        "cite": "Juan 1:12",
+        "titleShort": "Estudio Bíblico",
         "title": "Viernes de Estudios Bíblicos",
-        "description": "Estudiando libros específicos de la palabra"
+        "description": "Estudios en profundidad de un libro de la Biblia."
+      },
+      "saturday": {
+        "day": "Sábado",
+        "titleShort": "Discipulado Familiar",
+        "title": "Sábados de Discipulado",
+        "description": "Encuentro personal y oración con familias."
       },
       "sunday": {
         "day": "Domingo",
         "titleShort": "Culto General",
-        "topic": "Conocer al Señor",
-        "cite": "Juan 1:12",
         "title": "Domingo Servicio General",
-        "description": "Culto dominical con todos los hermanos"
+        "description": "Culto dominical con todos los hermanos."
       }
     }
   },
@@ -259,39 +283,25 @@
       "description": "Decenas de temas para profundizar en la palabra y conocer los misterios del Reino de los Cielos"
     }
   },
-  "quiz": {
-    "title": "Quiz",
-    "meta": {
-      "title": "Quiz",
-      "description": ""
-    }
-  },
+
   "resources": {
     "title": "Recursos Bíblicos",
     "meta": {
       "title": "Recursos",
-      "description": "Accede a recursos y materiales bíblicos descargables para facilitar tu aprendizaje"
+      "description": "Accede a recursos y materiales bíblicos para facilitar tu proceso de aprendizaje"
     },
     "sections": {
       "lecture": {
-        "description": "Herramientas para leer la palabra en cualquier lugar",
+        "description": "Herramientas para leer y estudiar la biblia en cualquier lugar",
         "title": "Lectura",
         "esword": "Leer y estudiar la biblia offline",
         "brc": "Referencias bíblicas por versículo y capítulo",
         "bg": "Leer y estudiar la biblia online",
-        "openlp": "Presentaciones para prédicas y enseñanzas"
-      },
-      "versions": {
-        "title": "Versiones de Biblias",
-        "description": "Versiones en español para agregar a E-Sword"
-      },
-      "comments": {
-        "title": "Comentarios",
-        "description": "Comentarios en español para agregar a E-Sword"
-      },
-      "dictionaries": {
-        "title": "Diccionarios",
-        "description": "Diccionarios en español para agregar a E-Sword"
+        "openlp": "Presentaciones para prédicas y enseñanzas",
+        "hosanna": "Biblia en texto y audio dramatizado en cientos de idiomas",
+        "bibliaTodo": "Curiosidades bíblicas y hechos interesantes para estudiar y compartir",
+        "stepBible": "Lectura e investigación con textos originales, vocabulario, diccionario y más",
+        "openBible": "Mapas bíblicos e imágenes para conocer dónde ocurre cada libro"
       }
     }
   },
@@ -307,6 +317,131 @@
     "meta": {
       "title": "Devocionales",
       "description": "Lee y medita diariamente por medio de un devocional que te acercará cada vez más al Señor"
+    }
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "meta": {
+      "title": "Política de Privacidad",
+      "description": "Descubre cómo protegemos tus datos y tu privacidad"
+    },
+    "content": {
+      "controller": {
+        "title": "1. Responsable del tratamiento",
+        "p1": "El responsable del tratamiento de los datos personales recopilados en este sitio web es <0>{company}</0>, con domicilio en <1>{address}</1>. Para cualquier consulta, solicitud o ejercicio de tus derechos relacionados con la privacidad, puedes escribirnos a <2>{email}</2>.",
+        "updated": "Última actualización: <0>{date}</0>."
+      },
+      "dataCollected": {
+        "title": "2. Datos personales que recopilamos",
+        "intro": "Recopilamos únicamente la información que decides proporcionarnos voluntariamente a través de nuestros formularios y los datos técnicos mínimos necesarios para el funcionamiento y análisis básico del sitio:",
+        "items": [
+          "<0>Formulario de petición de oración:</0> nombre de quien envía la petición, nombre de la persona por quien se ora, motivo de oración, correo electrónico, número de teléfono (opcional) y el mensaje de la petición.",
+          "<0>Formulario de contacto:</0> nombre, correo electrónico y mensaje.",
+          "<0>Datos técnicos y de navegación:</0> dirección IP, agente de usuario (navegador y dispositivo), páginas visitadas y otros datos técnicos básicos procesados por nuestro proveedor de alojamiento y analítica."
+        ]
+      },
+      "purpose": {
+        "title": "3. Finalidad del uso de la información",
+        "intro": "Utilizamos tus datos exclusivamente para los siguientes fines:",
+        "items": [
+          "Recibir, leer y dar seguimiento pastoral a las peticiones de oración enviadas por la congregación o visitantes.",
+          "Responder a las consultas, mensajes y solicitudes enviadas mediante el formulario de contacto.",
+          "Mantener la seguridad, estabilidad y el rendimiento técnico del sitio web.",
+          "Obtener métricas generales y agregadas de uso del sitio para mejorar nuestros estudios y contenidos."
+        ]
+      },
+      "providers": {
+        "title": "4. Procesamiento de formularios y proveedores terceros",
+        "intro": "No vendemos, alquilamos ni comercializamos tu información personal. Para operar técnicamente el sitio utilizamos los siguientes servicios de terceros:",
+        "items": [
+          "<0>Resend (envío de formularios):</0> los datos ingresados en los formularios de oración y contacto son procesados por Resend únicamente para entregarlos al correo electrónico oficial de la iglesia <1>({email})</1>.",
+          "<0>Vercel Analytics (estadísticas sin cookies):</0> utilizamos Vercel Analytics para conocer el rendimiento general y las visitas al sitio. Este servicio no utiliza cookies de seguimiento ni recopila identificadores persistentes entre sitios web; procesa únicamente información técnica básica como la dirección IP, agente de usuario y métricas agregadas de navegación."
+        ]
+      },
+      "social": {
+        "title": "5. Funciones para compartir en redes sociales",
+        "p1": "Nuestro sitio incluye botones y enlaces para que puedas compartir contenido público, como versículos bíblicos (solo texto) y publicaciones de estudios, a través de: <0>Telegram, Threads, TikTok, Facebook, Twitter (X), correo electrónico y WhatsApp</0>.",
+        "p2": "Al hacer clic en cualquiera de estas opciones, serás dirigido al servicio externo o se abrirá tu aplicación correspondiente. A partir de ese momento, el tratamiento de tus datos (incluyendo dirección IP o información de tu cuenta) se rige exclusivamente por las políticas de privacidad de cada plataforma. Nosotros no enviamos automáticamente tus datos de formulario a estas redes."
+      },
+      "cookies": {
+        "title": "6. Cookies y almacenamiento local",
+        "p1": "Este sitio web no utiliza cookies publicitarias ni de rastreo. Solo empleamos almacenamiento técnico mínimo (como la preferencia de tema claro u oscuro) necesario para ofrecerte una mejor experiencia de lectura."
+      },
+      "retention": {
+        "title": "7. Conservación de los datos",
+        "p1": "Los mensajes enviados a través de los formularios de oración y contacto pueden conservarse hasta por un período máximo de <0>un (1) año</0> desde su recepción, con el fin de dar seguimiento pastoral o administrativo. Pasado ese plazo, o antes si así lo solicitas, serán eliminados de nuestras bandejas de correo."
+      },
+      "rights": {
+        "title": "8. Tus derechos (acceso, rectificación y eliminación)",
+        "p1": "Conforme a los principios aplicables en la República de Guatemala y nuestras prácticas de respeto a la privacidad, tienes derecho a solicitar el acceso a los datos personales que nos hayas proporcionado, pedir su corrección o solicitar su eliminación en cualquier momento.",
+        "p2": "Para ejercer cualquiera de estos derechos, envía un correo electrónico a <0>{email}</0> indicando tu nombre, el correo utilizado en el formulario y el detalle de tu solicitud. Atenderemos tu petición en un plazo razonable."
+      },
+      "changes": {
+        "title": "9. Cambios a esta política",
+        "p1": "Podemos actualizar esta política de privacidad periódicamente para reflejar cambios en el funcionamiento del sitio o en los servicios que utilizamos. Cualquier modificación se publicará en esta misma página con su fecha de actualización correspondiente."
+      },
+      "contact": {
+        "title": "10. Contacto",
+        "p1": "Si tienes preguntas sobre esta política de privacidad, puedes comunicarte con nosotros en <0>{email}</0>."
+      }
+    }
+  },
+  "terms": {
+    "title": "Términos y Condiciones",
+    "meta": {
+      "title": "Términos y Condiciones",
+      "description": "Conoce los términos y condiciones de uso de nuestro sitio web"
+    },
+    "content": {
+      "acceptance": {
+        "title": "1. Aceptación de los términos",
+        "p1": "Al acceder y utilizar el sitio web de <0>{company}</0> (en adelante, «el Sitio»), aceptas cumplir estos Términos y Condiciones. Si no estás de acuerdo con alguna parte de estos términos, te pedimos que no utilices el Sitio.",
+        "updated": "Última actualización: <0>{date}</0>."
+      },
+      "purpose": {
+        "title": "2. Propósito del sitio",
+        "p1": "El Sitio tiene fines estrictamente informativos, educativos y espirituales. Aquí compartimos estudios bíblicos, devocionales, horarios de reunión, recursos y canales de contacto y oración para la congregación y visitantes."
+      },
+      "allowedUse": {
+        "title": "3. Uso permitido",
+        "intro": "Te comprometes a utilizar el Sitio de manera respetuosa y conforme a la ley. En particular, no debes:",
+        "items": [
+          "Enviar información falsa, ofensiva, difamatoria o que vulnere los derechos de terceros a través de los formularios de contacto u oración.",
+          "Intentar acceder de forma no autorizada a los sistemas, servidores o código del Sitio, ni interferir con su funcionamiento normal.",
+          "Utilizar el contenido o los formularios para envío de spam, publicidad no solicitada o fines comerciales sin autorización previa."
+        ]
+      },
+      "intellectualProperty": {
+        "title": "4. Propiedad intelectual y uso del contenido",
+        "p1": "Salvo que se indique lo contrario (como en el caso de citas bíblicas o recursos de terceros debidamente acreditados), los textos, estudios, devocionales, diseños y demás materiales publicados pertenecen a <0>{company}</0>.",
+        "p2": "Puedes leer, descargar y compartir nuestros estudios y versículos para uso personal, devocional o de grupo pequeño, siempre que sea sin fines de lucro y se reconozca la fuente original. Cualquier reproducción comercial o modificación sustancial requiere autorización por escrito."
+      },
+      "forms": {
+        "title": "5. Formularios de oración y contacto",
+        "p1": "Al enviar una petición de oración o un mensaje de contacto, garantizas que tienes la facultad para compartir los datos ingresados y aceptas que la iglesia procese dicha información conforme a nuestra Política de Privacidad.",
+        "p2": "El envío de un formulario no garantiza una respuesta inmediata ni constituye asesoría legal, médica o psicológica profesional. En situaciones de emergencia, acude a los servicios locales correspondientes en Guatemala."
+      },
+      "externalLinks": {
+        "title": "6. Enlaces externos y redes sociales",
+        "p1": "El Sitio incluye botones para compartir versículos y estudios en plataformas externas como <0>Telegram, Threads, TikTok, Facebook, Twitter (X), correo electrónico y WhatsApp</0>. No controlamos el contenido, disponibilidad ni políticas de dichos servicios de terceros, por lo que su uso queda bajo tu propia responsabilidad y sujeto a sus propios términos."
+      },
+      "liability": {
+        "title": "7. Exclusión de garantías y limitación de responsabilidad",
+        "p1": "Procuramos mantener la información del Sitio actualizada y el servicio disponible en todo momento, pero no garantizamos que el acceso sea ininterrumpido o libre de errores técnicos. El contenido se ofrece «tal cual», con fines espirituales e informativos.",
+        "p2": "En la máxima medida permitida por la ley, <0>{company}</0> no será responsable por daños directos o indirectos derivados del uso o la imposibilidad de uso del Sitio."
+      },
+      "jurisdiction": {
+        "title": "8. Ley aplicable y jurisdicción",
+        "p1": "Estos Términos y Condiciones se rigen e interpretan de acuerdo con las leyes vigentes de la <0>República de Guatemala</0>. Cualquier controversia relacionada con el uso del Sitio se someterá a los tribunales competentes de <1>Ciudad de Guatemala</1>."
+      },
+      "changes": {
+        "title": "9. Cambios a estos términos",
+        "p1": "Podemos modificar estos Términos y Condiciones en cualquier momento para reflejar cambios en el Sitio o en nuestras actividades. Las actualizaciones entrarán en vigor al momento de publicarse en esta página con su nueva fecha de actualización."
+      },
+      "contact": {
+        "title": "10. Contacto",
+        "p1": "Si tienes preguntas sobre estos Términos y Condiciones, puedes comunicarte con nosotros en <0>{email}</0>."
+      }
     }
   }
 }

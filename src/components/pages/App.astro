@@ -1,119 +1,147 @@
 ---
+import {
+  IconArrowRight,
+  IconBookCross,
+  IconDownload,
+  IconGlobe,
+  IconHandReceivingHeart,
+  IconHouseHeart,
+  IconMail,
+  IconUserHeart,
+} from '@andrsrxn/icons'
 import Button from '@/components/Button.astro'
+import Divider from '@/components/Divider.astro'
+import Image from '@/components/Image.astro'
+import Facebook from '@/components/icons/Facebook.astro'
+import Telegram from '@/components/icons/Telegram.astro'
+import Threads from '@/components/icons/Threads.astro'
+import Twitter from '@/components/icons/Twitter.astro'
+import WhatsApp from '@/components/icons/WhatsApp.astro'
 import Link from '@/components/Link.astro'
+import LinkButton from '@/components/LinkButton.astro'
 import Modal from '@/components/Modal.astro'
+import StudiesContainer from '@/components/sections/StudiesContainer.astro'
 import Heading from '@/components/typography/Heading.astro'
 import Text from '@/components/typography/Text.astro'
-import RootLayout from '@/layouts/RootLayout.astro'
-
-import LinkButton from '@/components/LinkButton.astro'
-import Facebook from '@/components/icons/Facebook.astro'
-import Twitter from '@/components/icons/Twitter.astro'
-import Telegram from '@/components/icons/Telegram.astro'
-import WhatsApp from '@/components/icons/WhatsApp.astro'
-import { ArrowDownToLine, ArrowRight, Mail } from '@lucide/astro'
-import Divider from '@/components/Divider.astro'
-import { YouTube } from '@astro-community/astro-embed-youtube'
-import ScheduleServices from '@/components/sections/ScheduleServices.astro'
-
-import StudiesContainer from '@/components/sections/StudiesContainer.astro'
-import Image from '@/components/Image.astro'
-import { SITE, IMAGES, COMPANY } from '@/consts'
-import { COOKIES_OPTIONS } from '@/utils/cookies'
+import WorkCard from '@/components/WorkCard.astro'
+import { COMPANY, SITE } from '@/consts'
+import { IMAGES } from '@/consts/media'
 import { getI18N } from '@/i18n'
 import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils'
-import IndexSchema from '@/components/schemas/IndexSchema.astro'
-import Trans from '@/components/Trans.astro'
+import RootLayout from '@/layouts/RootLayout.astro'
+import { COOKIES_OPTIONS } from '@/utils/cookies'
 
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
 const translatePath = useTranslatedPath(lang)
 
 const randomVerseCookie = Astro.cookies.get(`verse_${lang}`)
-let randomVerse
+let randomVerse: { verse: string; cite: string; link: string }
+
 if (randomVerseCookie === undefined) {
   const { default: verses } = await import(`../../resources/verses/${lang}/verses.json`)
   const randomNumber = Math.round(Math.random() * (verses.length - 1))
   randomVerse = verses[randomNumber]
   Astro.cookies.set(`verse_${lang}`, JSON.stringify({ ...randomVerse, lang }), {
     ...COOKIES_OPTIONS,
-    maxAge: 1
+    maxAge: 60 * 5, // 5 minutes
   })
 } else {
   randomVerse = JSON.parse(randomVerseCookie.value)
 }
+// biome-ignore lint/correctness/noUnusedVariables: false positive
 const isShortVerse = randomVerse.verse.length <= 45
-const sharableVerse = `${randomVerse.verse} ${randomVerse.cite}`.trim().concat('%0D%0A %0D%0A')
+const verseText = `${randomVerse.verse} ${randomVerse.cite}`.trim()
+const shareUrl = SITE.url
+const encodedShareUrl = encodeURIComponent(shareUrl)
+const encodedVerse = encodeURIComponent(verseText)
+const encodedVerseAndUrl = encodeURIComponent(`${verseText}\n\n${shareUrl}`)
+
+const verseShareLinks = {
+  facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`,
+  twitter: `https://twitter.com/intent/tweet?text=${encodedVerse}&url=${encodedShareUrl}`,
+  threads: `https://www.threads.net/intent/post?text=${encodedVerseAndUrl}`,
+  telegram: `https://t.me/share/url?url=${encodedShareUrl}&text=${encodedVerse}`,
+  whatsapp: `https://api.whatsapp.com/send?text=${encodedVerseAndUrl}`,
+  email: `mailto:?subject=${encodeURIComponent(randomVerse.cite)}&body=${encodedVerseAndUrl}`,
+}
+
+const { grainVertical, grainHorizontal } = IMAGES.backgrounds
 ---
 
-<RootLayout title={SITE.TITLE} description={i18n.common.site.description}>
+<RootLayout title={COMPANY.name} description={i18n.common.site.description}>
   <main>
     <section
-      class='hero bg-base-inverted-bold-fixed min-h-[550px] lg:min-h-[400px] 2xl:min-h-[520px] flex items-center justify-center'>
-      <div
-        class='container-grid gap-18 lg:gap-24 flex items-center justify-center flex-col py-52 xl:py-60 flex-initial'>
+      style={`--bg-vertical: url("${grainVertical}"); --bg-horizontal: url("${grainHorizontal}");`}
+      class='hero bg-base-inverted-bold-fixed min-h-[550px] lg:min-h-[400px] xl:min-h-[480px] max-w-[110rem] mx-auto 2xl:min-h-[550px] flex items-center justify-center relative'>
+      <div class='absolute hidden dark:xl:block top-0 left-0 w-[200px] bg-linear-to-r h-full from-base'></div>
+      <div class='absolute hidden dark:xl:block top-0 right-0 w-[200px] bg-linear-to-l h-full from-base'></div>
+      <div class='wrapper gap-18 lg:gap-24 flex items-center justify-center flex-col py-60 lg:py-72 xl:py-60 flex-initial dark'>
         <Heading
           id='verse'
           center
           size='sm'
           tablet='base'
-          tv='lg'
-          class=`dark max-w-screen-md ${isShortVerse ? 'md:max-w-screen-lg' : 'xl:max-w-screen-lg'}`>
+          desktop='lg'
+          class=`max-w-screen-md leading-md ${isShortVerse ? 'md:max-w-screen-lg' : 'xl:max-w-screen-lg'}`>
           {randomVerse.verse}
         </Heading>
 
-        <Text id='cite' center priority='secondary' laptop='lg' class='dark mb-18'>
+        <Text id='cite' center priority='secondary' laptop='lg' class='mb-18'>
           {randomVerse.cite}
         </Text>
         <div class='flex flex-col lg:flex-row gap-18'>
-          <Button id='share-verse-btn'>
-            {i18n.common.actions.shareVerse}...
-          </Button>
-          <Link href={randomVerse.link} icon variant='base' target='_blank' class='dark'>
+          <Button id='share-verse-btn'>{i18n.common.actions.shareVerse}...</Button>
+          <Link href={randomVerse.link} icon variant='base' target='_blank' class=''>
             {i18n.common.actions.readFullChapter}
           </Link>
         </div>
       </div>
     </section>
-
-    <section class='py-40 lg:py-60'>
-      <div class='container-grid'>
-        <Heading level={2} size='sm' tablet='base' tv='lg' center>
-          {i18n.home.sections.services.title}
+    <section class='py-60 lg:py-72'>
+      <div class='wrapper'>
+        <Heading level={2} size='sm' tablet='base' desktop='lg' center>
+          {i18n.home.sections.work.title}
         </Heading>
-        <Text center priority='secondary' class='lg:text-body-lg mt-6 mx-auto' characters='base'>
-          <Trans i18nKey={i18n.home.sections.services.description}>
-            No te pierdas ninguna prédica, visita nuestro <Link
-              href={COMPANY.SOCIAL.YOUTUBE}
-              class=''
-              target='_blank'>canal de YouTube</Link
-            > y aprende de todos los temas compartidos
-          </Trans>
+        <Text
+          center
+          priority='secondary'
+          characters='sm'
+          class='md:text-body-base 2xl:text-body-lg mt-6 mx-auto'>
+          {i18n.home.sections.work.description}
         </Text>
-
-        <div
-          data-aos='animate-up'
-          class='flex items-center justify-center w-full max-w-screen-lg my-36 mx-auto'>
-          <YouTube
-            id='kfU5L87pnjw'
-            poster='/images/studies/bible.jpg'
-            class='rounded-base w-full shadow-xl max-w-none'
-            playlabel={i18n.common.actions.playVideo}
+        <div class='mt-44 flex flex-wrap max-w-7xl mx-auto gap-20 md:justify-center md:items-center'>
+          <WorkCard
+            description={i18n.home.sections.work.areas.preach.description}
+            icon={IconBookCross}
+            title={i18n.home.sections.work.areas.preach.title}
+          />
+          <WorkCard
+            description={i18n.home.sections.work.areas.families.description}
+            icon={IconHouseHeart}
+            title={i18n.home.sections.work.areas.families.title}
+          />
+          <WorkCard
+            description={i18n.home.sections.work.areas.social.description}
+            icon={IconHandReceivingHeart}
+            title={i18n.home.sections.work.areas.social.title}
+          />
+          <WorkCard
+            description={i18n.home.sections.work.areas.evangelism.description}
+            icon={IconGlobe}
+            title={i18n.home.sections.work.areas.evangelism.title}
+          />
+          <WorkCard
+            description={i18n.home.sections.work.areas.advice.description}
+            icon={IconUserHeart}
+            title={i18n.home.sections.work.areas.advice.title}
           />
         </div>
-        <Heading level={3} size='sm' tablet='base' tv='lg' class='mt-44' center>
-          {i18n.home.sections.schedule.title}
-        </Heading>
-        <ScheduleServices class='mt-20' />
-        <Link class='mt-28' icon full href={translatePath('/horarios')}>
-          {i18n.common.actions.moreDetails}
-        </Link>
       </div>
     </section>
-
-    <section class='bg-surface py-52'>
-      <div class='container-grid'>
-        <Heading level={2} size='sm' tablet='base' tv='lg' center>
+    <section class='py-60 lg:py-72 bg-surface'>
+      <div class='wrapper'>
+        <Heading level={2} size='sm' tablet='base' desktop='lg' center>
           {i18n.home.sections.studies.title}
         </Heading>
         <Text
@@ -123,85 +151,88 @@ const sharableVerse = `${randomVerse.verse} ${randomVerse.cite}`.trim().concat('
           class='md:text-body-base 2xl:text-body-lg mt-6 mx-auto'>
           {i18n.home.sections.studies.description}
         </Text>
-        <StudiesContainer class='mt-32' amount={6} />
+        <StudiesContainer class='mt-44' amount={6} />
         <Link href={translatePath('/estudios')} icon full class='mt-36 lg:mt-44'>
           {i18n.common.actions.seeAllStudies}
         </Link>
       </div>
     </section>
 
-    <section class='bg-base py-52'>
-      <div class='container-grid'>
-        <Heading level={2} size='sm' tablet='base' tv='lg' center>
+    <section class='py-60 lg:py-72'>
+      <div class='wrapper'>
+        <Heading level={2} size='sm' tablet='base' desktop='lg' center>
           {i18n.home.sections.extra.title}
         </Heading>
         <Text center priority='secondary' characters='base' class='lg:text-body-lg mt-6 mx-auto'>
           {i18n.home.sections.extra.description}
         </Text>
       </div>
-      <div class='container-grid grid gap-20 mt-32 lg:mt-44 md:grid-cols-2 lg:grid-cols-3 pb-52'>
+      <div class='wrapper grid gap-20 mt-32 lg:mt-44 md:grid-cols-2 lg:grid-cols-3 pb-52'>
         <article
           data-aos='animate-up'
-          class='bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform ease-base duration-base'
-          style={`background-image: url(${IMAGES.GENERAL.READING_BIBLE}); background-size:cover; background-position: center;`}>
+          style={`background-image: url("${IMAGES.general.readingBible}"); background-size:cover; background-position: center;`}
+          class='bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform dark ease-base duration-base'>
           <Link
             href={translatePath('/devocionales')}
             wrapper
-            class='block h-full rounded-xl p-24 bg-gradient-to-b from-gradient-base-bold to-gradient-base -bold/0 space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
-            <Heading class='dark' tv='lg' level={3}>
+            class='block h-full rounded-xl p-24 bg-linear-to-b from-base space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
+            <Heading class='dark' desktop='lg' level={3}>
               {i18n.common.links.devotionals}
             </Heading>
             <Text class='dark' priority='secondary' characters='sm'>
               {i18n.devotionals.meta.description}
             </Text>
-            <ArrowRight class='absolute top-20 right-20 dark text-icon-base' />
+            <IconArrowRight className='absolute top-20 right-20 dark text-base' />
           </Link>
         </article>
         <article
           data-aos='animate-up'
           data-aos-delay='50'
-          class='bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform ease-base duration-base'
-          style={`background-image: url(${IMAGES.GENERAL.LIBRARY}); background-size:cover; background-position: center;`}>
+          style={`background-image: url("${IMAGES.general.library}"); background-size:cover; background-position: center;`}
+          class='dark bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform ease-base duration-base'>
           <Link
             href={translatePath('/recursos')}
             wrapper
-            class='block h-full p-24 rounded-xl bg-gradient-to-b from-gradient-base-bold to-gradient-base -bold/0 space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
-            <Heading class='dark' tv='lg' level={3}>
+            class='block h-full p-24 rounded-xl bg-gradient-to-b from-base space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
+            <Heading class='dark' desktop='lg' level={3}>
               {i18n.common.links.resources}
             </Heading>
             <Text class='dark' priority='secondary' characters='sm'>
               {i18n.resources.meta.description}
             </Text>
-            <ArrowRight class='absolute top-20 right-20 dark text-icon-base' />
+            <IconArrowRight className='absolute top-20 right-20 dark text-base' />
           </Link>
         </article>
         <article
           data-aos='animate-up'
           data-aos-delay='100'
-          class='bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform ease-base duration-base md:col-span-3 lg:col-span-1'
-          style={`background-image: url(${IMAGES.GENERAL.GROUP}); background-size:cover; background-position: center;`}>
+          style={`background-image: url("${IMAGES.general.group}"); background-size:cover; background-position: center;`}
+          class='dark bg-base-inverted-fixed rounded-xl h-[430px] 2xl:h-[550px] hover transition-transform ease-base duration-base md:col-span-3 lg:col-span-1'>
           <Link
             href={translatePath('/horarios')}
             wrapper
-            class='block h-full p-24 rounded-xl bg-gradient-to-b from-gradient-base-bold to-gradient-base -bold/0 space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
-            <Heading class='dark' tv='lg' level={3}>{i18n.schedule.meta.title}</Heading>
+
+            class='block h-full p-24 rounded-xl bg-linear-to-b from-base space-y-6 hover:opacity-80 transition-opacity ease-base duration-base'>
+            <Heading class='dark' desktop='lg' level={3}>
+              {i18n.schedule.meta.title}
+            </Heading>
             <Text class='dark' priority='secondary' characters='sm'>
               {i18n.schedule.meta.description}
             </Text>
-            <ArrowRight class='absolute top-20 right-20 dark text-icon-base' />
+            <IconArrowRight className='absolute top-20 right-20 dark text-base' />
           </Link>
         </article>
       </div>
     </section>
-
-    <IndexSchema slot='schema' />
   </main>
-  <canvas
-    id='verse-canvas'
-    aria-label='hidden'
-    width='1080'
-    height='1080'
-    class='hidden absolute pointer-events-none select-none'></canvas>
+  <div id='verse-font-probe' style='font-family: var(--font-merriweather);'>
+    <canvas
+      id='verse-canvas'
+      aria-label='hidden'
+      width='1080'
+      height='1080'
+      class='hidden absolute pointer-events-none select-none'></canvas>
+  </div>
 
   <Modal
     id='share-verse-dialog'
@@ -215,136 +246,185 @@ const sharableVerse = `${randomVerse.verse} ${randomVerse.cite}`.trim().concat('
         class='size-[250px] lg:size-[300px] aspect-square rounded-base mb-12'
       />
 
-      <Button class='flex items-center gap-8' id='share-verse-download-btn'
-        ><ArrowDownToLine class='size-icon-responsive' />
-        {i18n.common.actions.download}</Button
-      >
+      <Button class='flex items-center gap-8' id='share-verse-download-btn'>
+        <IconDownload className='size-icon-responsive' />
+        {i18n.common.actions.download}
+      </Button>
       <Divider class='my-10' />
       <div class='flex items-center gap-8'>
         <LinkButton
-          href={`https://www.facebook.com/sharer/sharer.php?u=${SITE}`}
+          href={verseShareLinks.facebook}
           target='_blank'
+          rel='noopener noreferrer'
           size='icon-lg'
           variant='outline'
           title={`${i18n.common.actions.shareOn} Facebook`}>
           <Facebook class='size-icon-base' />
         </LinkButton>
         <LinkButton
-          href={`https://twitter.com/intent/tweet?text=${sharableVerse}&url=${SITE}`}
+          href={verseShareLinks.twitter}
           target='_blank'
+          rel='noopener noreferrer'
           size='icon-lg'
           variant='outline'
           title={`${i18n.common.actions.shareOn} Twitter`}>
           <Twitter class='size-icon-base' />
         </LinkButton>
         <LinkButton
-          href={`https://t.me/share/url?url=${SITE}&text=${sharableVerse}`}
+          href={verseShareLinks.threads}
           target='_blank'
+          rel='noopener noreferrer'
+          size='icon-lg'
+          variant='outline'
+          title={`${i18n.common.actions.shareOn} Threads`}>
+          <Threads class='size-icon-base' />
+        </LinkButton>
+        <LinkButton
+          href={verseShareLinks.telegram}
+          target='_blank'
+          rel='noopener noreferrer'
           size='icon-lg'
           variant='outline'
           title={`${i18n.common.actions.shareOn} Telegram`}>
           <Telegram class='size-icon-base' />
         </LinkButton>
         <LinkButton
-          href={`https://api.whatsapp.com/send?text=${sharableVerse}%20+${SITE}`}
+          href={verseShareLinks.whatsapp}
           target='_blank'
+          rel='noopener noreferrer'
           size='icon-lg'
           variant='outline'
           title={`${i18n.common.actions.shareOn} WhatsApp`}>
           <WhatsApp class='size-icon-base' />
         </LinkButton>
         <LinkButton
-          href={`mailto:?subject=${randomVerse.cite}&body=${sharableVerse}%20${SITE}`}
-          target='_blank'
+          href={verseShareLinks.email}
           size='icon-lg'
           variant='outline'
           title={`${i18n.common.actions.shareOn} Email`}>
-          <Mail class='size-icon-base text-icon-base' />
+          <IconMail className='size-icon-base text-base' />
         </LinkButton>
       </div>
     </div>
     <div slot='footer' class='flex justify-end gap-8'>
-      <Button variant='outline' size='sm' data-close-modal>{i18n.common.actions.cancel}</Button>
+      <Button variant='outline' size='sm' data-close-modal>
+        {i18n.common.actions.cancel}
+      </Button>
     </div>
   </Modal>
 </RootLayout>
 
 <style>
   .hero {
-    background-image: url('/images/gain-background-vertical.webp');
+    background-image: var(--bg-vertical);
     background-size: cover;
     background-position: center;
   }
 
   @media screen and (width > 760px) {
     .hero {
-      background-image: url('/images/gain-background-horizontal.webp');
+      background-image: var(--bg-horizontal);
     }
   }
 </style>
 
 <script>
-  import { IMAGES, SITE } from '@/consts'
+  import { SITE } from '@/consts'
+  import { IMAGES } from '@/consts/media'
 
-  const verse = document.getElementById('verse')?.textContent as string
-  const cite = document.getElementById('cite')?.textContent as string
+  const verse = document.querySelector('#verse')?.textContent as string
+  const cite = document.querySelector('#cite')?.textContent as string
 
-  const previewImg = document.getElementById('verse-image') as HTMLImageElement
+  const previewImg = document.querySelector('#verse-image') as HTMLImageElement
 
-  const canvas = document.getElementById('verse-canvas') as HTMLCanvasElement
+  const canvas = document.querySelector('#verse-canvas') as HTMLCanvasElement
   const ctx = canvas?.getContext('2d')
 
-  const dialogShareVerse = document.getElementById('share-verse-dialog') as HTMLDialogElement
+  const dialogShareVerse = document.querySelector('#share-verse-dialog') as HTMLDialogElement
 
-  const btnShareVerse = document.getElementById('share-verse-btn') as HTMLButtonElement
-  const btnDownloadVerse = document.getElementById('share-verse-download-btn') as HTMLButtonElement
+  const btnShareVerse = document.querySelector('#share-verse-btn') as HTMLButtonElement
+  const btnDownloadVerse = document.querySelector('#share-verse-download-btn') as HTMLButtonElement
 
   function generatePreviewImageSource(data: HTMLCanvasElement) {
     return data.toDataURL('image/jpeg')
   }
 
+  function getResolvedFontFamily(cssVar: string, fallback: string) {
+    const probe = document.createElement('span')
+    probe.style.fontFamily = `var(${cssVar})`
+    probe.style.position = 'absolute'
+    probe.style.visibility = 'hidden'
+    document.body.appendChild(probe)
+
+    const resolved = getComputedStyle(probe).fontFamily
+    probe.remove()
+
+    // Strip outer quotes if needed, keep the first family token Astro generated
+    const primary = resolved.split(',')[0]?.trim()
+    return primary || fallback
+  }
+  async function ensureCanvasFonts() {
+    if (!('fonts' in document)) {
+      return {
+        verseFamily: 'serif',
+        citeFamily: 'sans-serif',
+      }
+    }
+
+    const verseFamily = getResolvedFontFamily('--font-merriweather', 'serif')
+    const citeFamily = getResolvedFontFamily('--font-open-sans', 'sans-serif')
+
+    await Promise.all([
+      document.fonts.load(`900 92px ${verseFamily}`),
+      document.fonts.load(`400 45px ${citeFamily}`),
+      document.fonts.ready,
+    ])
+
+    return { verseFamily, citeFamily }
+  }
+
   function generateImage(text: string) {
-    if (!canvas || !ctx) return
+    if (!(canvas && ctx)) {
+      return
+    }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-    const VERSE_TEMPLATE_IMAGE = IMAGES.TEMPLATES.VERSE
-    const VERSE_FONT = 'Merriweather Black'
-    const CITE_FONT = 'Open Sans Variable'
-    const VERSE_COLOR = 'white'
-    const CITE_COLOR = 'rgb(164 170 186)'
-    const VERSE_MAX_BIG_LINES = 4
-    const CITE_MARGIN_TOP = 20
-    const VERSE_LINE_HEIGHT = 1.15
-    const CANVAS_MARGIN_X = 100
-    const CANVAS_MIN_MARGIN_Y = 130
-    const CANVAS_MAX_MARGIN_Y = 170
-    const TEXT_ALINGMENT = 'center'
-    let VERSE_FONT_SIZE = 92
-    const MIN_FONT_SIZE = 72
-    const CITE_FONT_SIZE = 45
-    const VERSE_MAX_CHARACTERS = 90
+    const VerseTemplateImage = IMAGES.templates.verse
+
+    const VerseColor = 'white'
+    const CiteColor = 'rgb(164 170 186)'
+    const VerseMaxBigLines = 4
+    const CiteMarginTop = 20
+    const VerseLineHeight = 1.15
+    const CanvasMarginX = 100
+    const CanvasMinMarginY = 130
+    const CanvasMaxMarginY = 170
+    const TextAlingment = 'center'
+    let VerseFontSize = 92
+    const MinFontSize = 72
+    const CiteFontSize = 45
+    const VerseMaxCharacters = 90
 
     const background = new Image()
-    background.src = VERSE_TEMPLATE_IMAGE
+    background.src = VerseTemplateImage
 
-    background.onload = function () {
+    background.onload = async () => {
+      const { verseFamily, citeFamily } = await ensureCanvasFonts()
+
       ctx.drawImage(background, 0, 0, 1080, 1080)
 
-      const VERSE_MIN_FONT_SIZE =
-        text.length > VERSE_MAX_CHARACTERS ? MIN_FONT_SIZE : VERSE_FONT_SIZE
-      const VERSE_MAX_WIDTH = canvas.width - CANVAS_MARGIN_X
+      const VerseMinFontSize = text.length > VerseMaxCharacters ? MinFontSize : VerseFontSize
+      const VerseMaxWidth = canvas.width - CanvasMarginX
 
-      ctx.font = `${VERSE_FONT_SIZE}px  ${VERSE_FONT}`
+      ctx.font = `900 ${VerseFontSize}px ${verseFamily}, serif`
 
-      while (
-        VERSE_FONT_SIZE > VERSE_MIN_FONT_SIZE &&
-        ctx.measureText(text).width > VERSE_MAX_WIDTH
-      ) {
-        VERSE_FONT_SIZE--
-        ctx.font = `${VERSE_FONT_SIZE}px ${VERSE_FONT}`
+      while (VerseFontSize > VerseMinFontSize && ctx.measureText(text).width > VerseMaxWidth) {
+        VerseFontSize--
+        ctx.font = `900 ${VerseFontSize}px ${verseFamily}, serif`
       }
 
+      // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: allowed
       function wrapText(
         ctx: CanvasRenderingContext2D,
         text: string,
@@ -356,15 +436,15 @@ const sharableVerse = `${randomVerse.verse} ${randomVerse.cite}`.trim().concat('
       ) {
         const words = text.split(' ')
         let line = ''
-        const lines = []
+        const lines: string[] = []
 
         for (let n = 0; n < words.length; n++) {
-          let testLine = line + words[n] + ' '
-          let metrics = ctx.measureText(testLine)
-          let testWidth = metrics.width
+          const testLine = `${line + words[n]} `
+          const metrics = ctx.measureText(testLine)
+          const testWidth = metrics.width
           if (testWidth > maxWidth && n > 0) {
             lines.push(line)
-            line = words[n] + ' '
+            line = `${words[n]} `
           } else {
             line = testLine
           }
@@ -372,52 +452,55 @@ const sharableVerse = `${randomVerse.verse} ${randomVerse.cite}`.trim().concat('
         lines.push(line)
 
         let startY = y
-
-        if (lines.length <= VERSE_MAX_BIG_LINES) {
-          startY = y + CANVAS_MAX_MARGIN_Y
+        if (lines.length <= VerseMaxBigLines) {
+          startY = y + CanvasMaxMarginY
         }
 
+        // Verse (Merriweather 900)
+        ctx.font = `900 ${VerseFontSize}px ${verseFamily}, serif`
+        ctx.fillStyle = VerseColor
         for (let i = 0; i < lines.length; i++) {
           const lineY = startY + i * lineHeight
-          if (lineY + lineHeight <= canvas!.height - 10) {
-            ctx.fillText(lines[i], x, lineY)
+          if (lineY + lineHeight <= canvas.height - 10) {
+            ctx.fillText(lines[i] ?? '', x, lineY)
           }
         }
 
-        ctx.font = `${CITE_FONT_SIZE}px ${CITE_FONT}`
-        ctx.fillStyle = CITE_COLOR
-        const footerY = startY + lines.length * lineHeight + CITE_MARGIN_TOP
-        if (footerY + lineHeight <= canvas!.height - 10) {
+        // Cite (Open Sans 400)
+        ctx.font = `400 ${CiteFontSize}px ${citeFamily}, sans-serif`
+        ctx.fillStyle = CiteColor
+        const footerY = startY + lines.length * lineHeight + CiteMarginTop
+        if (footerY + lineHeight <= canvas.height - 10) {
           ctx.fillText(aditionalText, x, footerY)
         }
       }
 
-      ctx.fillStyle = VERSE_COLOR
-      ctx.textAlign = TEXT_ALINGMENT
+      ctx.textAlign = TextAlingment
       ctx.textBaseline = 'top'
 
-      const lineHeight = VERSE_FONT_SIZE * VERSE_LINE_HEIGHT
+      const lineHeight = VerseFontSize * VerseLineHeight
       const x = canvas.width / 2
+      const y = CanvasMinMarginY
 
-      const y = CANVAS_MIN_MARGIN_Y
-      wrapText(ctx, text, cite, x, y, VERSE_MAX_WIDTH, lineHeight)
+      ctx.font = `900 ${VerseFontSize}px ${verseFamily}, serif`
+      wrapText(ctx, text, cite, x, y, VerseMaxWidth, lineHeight)
     }
   }
 
   function downloadImage() {
-    const canvas = document.getElementById('verse-canvas') as HTMLCanvasElement
+    const canvas = document.querySelector('#verse-canvas') as HTMLCanvasElement
     const link = document.createElement('a')
-    link.href = canvas.toDataURL('image/jpeg')
-    link.download = `${cite.trim()} - ${SITE.DOMAIN}.jpg`
+    link.href = canvas.toDataURL('image/png')
+    link.download = `${cite.trim()} - ${SITE.domain}.png`
     link.click()
   }
 
   document.addEventListener('DOMContentLoaded', () => generateImage(verse))
 
   btnShareVerse?.addEventListener('click', () => {
-    if (dialogShareVerse !== null) {
+    if (dialogShareVerse !== null && previewImg !== null) {
       dialogShareVerse.showModal()
-      previewImg!.src = generatePreviewImageSource(canvas)
+      previewImg.src = generatePreviewImageSource(canvas)
     }
   })
 

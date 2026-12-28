@@ -1,7 +1,10 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const studies = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/studies' }),
+
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -10,12 +13,13 @@ const studies = defineCollection({
     createdAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     imageSrc: z.string(),
-    imageAlt: z.string()
-  })
+    imageAlt: z.string(),
+  }),
 })
 
 const devotionals = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/devotionals' }),
+
   schema: z.object({
     title: z.string(),
     verse: z.string(),
@@ -24,9 +28,8 @@ const devotionals = defineCollection({
     tags: z.array(z.string()),
     description: z.string(),
     createdAt: z.coerce.date(),
-    updatedAt: z.coerce.date().optional()
-  })
+    updatedAt: z.coerce.date().optional(),
+  }),
 })
 
 export const collections = { studies, devotionals }
-

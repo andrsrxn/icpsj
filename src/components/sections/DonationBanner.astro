@@ -9,8 +9,8 @@ const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
 ---
 
-<section class='bg-primary-subtler py-28'>
-  <div class='container-grid flex flex-col gap-20 md:justify-between md:flex-row md:items-center'>
+<section class='bg-primary-subtler border-t py-28'>
+  <div class='wrapper flex flex-col gap-20 md:justify-between md:flex-row md:items-center'>
     <div class='space-y-6'>
       <Heading class='text-primary-bold' tv='base' level={3} size='sm'>
         {i18n.common.donation.title}

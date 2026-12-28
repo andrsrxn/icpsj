@@ -1,14 +1,16 @@
 ---
-import { cn } from '@/utils/theme'
 import type { HTMLAttributes } from 'astro/types'
+import { IMAGES } from '@/consts/media'
+import { cn } from '@/utils/theme'
+
 interface Props extends HTMLAttributes<'img'> {}
 
 const { class: className, ...props } = Astro.props
 ---
 
 <img
-  src='/images/resources/bible.png'
+  src={IMAGES.resources.bible}
   class={cn('size-icon-base select-none object-contain', className)}
-  alt='Bible icon'
+  alt=''
   {...props}
 />

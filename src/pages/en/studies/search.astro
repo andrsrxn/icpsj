@@ -1,9 +1,11 @@
 ---
-import SearchPage from '@/components/pages/studies/Search.astro'
+import Search from '@/components/pages/studies/Search.astro'
 export const prerender = false
 
 const query = Astro.url.searchParams.get('q')
-if (!query || query === '' || query.length < 2) return Astro.redirect('/404')
+if (!query || query === '' || query.length < 2) {
+  return Astro.redirect('/404')
+}
 ---
 
-<SearchPage />
+<Search />

@@ -1,27 +1,27 @@
 ---
+import { getCollection } from 'astro:content'
 import Button from '@/components/Button.astro'
+import DevotionalCard from '@/components/devotionals/DevotionalCard.astro'
 import InputSearch from '@/components/InputSearch.astro'
 import Label from '@/components/Label.astro'
 import Pagination from '@/components/Pagination.astro'
-import DevotionalCard from '@/components/devotionals/DevotionalCard.astro'
 import EmptySearch from '@/components/sections/EmptySearch.astro'
 import Heading from '@/components/typography/Heading.astro'
 import Text from '@/components/typography/Text.astro'
+import { getI18N } from '@/i18n'
+import { getLangFromUrl } from '@/i18n/utils'
 import RootLayout from '@/layouts/RootLayout.astro'
 import { removeDiacritics } from '@/utils/articles'
 import { generateSiteTitle } from '@/utils/meta'
-import { getCollection } from 'astro:content'
-import { getI18N } from '@/i18n'
-import { getLangFromUrl } from '@/i18n/utils'
 
 export const prerender = false
 
-const query = Astro.url.searchParams.get('q')!
+const query = Astro.url.searchParams.get('q') ?? ''
 
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
 const devotionals = await getCollection('devotionals', entry => {
-  return entry.slug.startsWith(lang)
+  return entry.id.startsWith(lang)
 })
 
 const filteredDevotionals = devotionals.filter(post => {
@@ -57,7 +57,8 @@ const filteredDevotionals = devotionals.filter(post => {
 })
 
 const MAX_POSTS_TO_SHOW = 8
-const currentPage = Astro.url.searchParams.get('p') !== null ? +Astro.url.searchParams.get('p')! : 1
+const page = Astro.url.searchParams.get('p')
+const currentPage = page === null ? 1 : Number(page)
 const totalPages = Math.ceil(filteredDevotionals.length / MAX_POSTS_TO_SHOW)
 const devotionalsPerPage = filteredDevotionals.slice(
   (currentPage - 1) * MAX_POSTS_TO_SHOW,
@@ -70,26 +71,27 @@ const devotionalsPerPage = filteredDevotionals.slice(
   description={i18n.books.meta.description}>
   <main>
     <section class='py-32 pb-44 lg:pt-44'>
-      <div class='container-grid'>
+      <div class='wrapper'>
         <Heading size='sm' tablet='base' class='line-clamp-2'>
-          {i18n.common.labels.resultsFor}:
-          {' '}
-          {query}
+          {i18n.common.labels.resultsFor}: {query}
         </Heading>
         <div class='flex items-center gap-8 mt-8'>
-          <Text tv='lg' type='label' class='text-primary-base'>{filteredDevotionals.length}</Text>
-          <Text tv='lg'
-            >{
-              filteredDevotionals.length === 1
-                ? i18n.common.labels.studyFound
-                : i18n.common.labels.studiesFound
-            }</Text
-          >
+          <Text desktop='lg' type='label' class='text-primary-base'>
+            {filteredDevotionals.length}
+          </Text>
+          <Text desktop='lg'>
+            {filteredDevotionals.length === 1
+              ? i18n.common.labels.studyFound
+              : i18n.common.labels.studiesFound}
+          </Text>
         </div>
         <form action='' class='relative mt-20 max-w-screen-sm' id='form'>
-          <Label class='sr-only' for='q'>{i18n.common.form.search.label}</Label>
+          <Label class='sr-only' for='q'>
+            {i18n.common.form.search.label}
+          </Label>
           <InputSearch
             placeholder={i18n.common.form.search.placeholder}
+            autocomplete='off'
             id='q'
             name='q'
             value={query}
@@ -98,52 +100,52 @@ const devotionalsPerPage = filteredDevotionals.slice(
           <Button
             id='search-btn'
             class='active [&.active]:flex hidden absolute top-[50%] -translate-y-[50%] right-2'
-            size='sm'>{i18n.common.actions.search}</Button
-          >
+            size='sm'>
+            {i18n.common.actions.search}
+          </Button>
         </form>
       </div>
     </section>
     <section class='bg-surface pt-44 pb-82'>
       {devotionalsPerPage.length === 0 && <EmptySearch />}
-      {
-        devotionalsPerPage.length > 0 && (
-          <>
-            <div class='container-grid grid gap-24 md:grid-cols-2' id='posts'>
-              {devotionalsPerPage.map(devotional => (
-                <DevotionalCard
-                  class='h-auto'
-                  title={devotional.data.title}
-                  slug={devotional.slug}
-                  description={devotional.data.description}
-                  createdAt={devotional.data.createdAt}
-                  cite={devotional.data.cite}
-                  slug={devotional.slug}
-                />
-              ))}
-            </div>
-            <Pagination
-              currentPage={currentPage}
-              isFirstPage={currentPage === 1}
-              isLastPage={currentPage === totalPages}
-              totalPages={totalPages}
-              url={`?q=${query}`}
-              notFirst
-              class='container-grid mt-36'
-            />
-          </>
-        )
-      }
+      {devotionalsPerPage.length > 0 && (
+        <>
+          <div class='wrapper grid gap-24 md:grid-cols-2' id='posts'>
+            {devotionalsPerPage.map(devotional => (
+              <DevotionalCard
+                class='hover:bg-base hover:opacity-60'
+                title={devotional.data.title}
+                slug={devotional.id}
+                description={devotional.data.description}
+                createdAt={devotional.data.createdAt}
+                cite={devotional.data.cite}
+              />
+            ))}
+          </div>
+          <Pagination
+            currentPage={currentPage}
+            isFirstPage={currentPage === 1}
+            isLastPage={currentPage === totalPages}
+            totalPages={totalPages}
+            url={`?q=${query}`}
+            notFirst
+            class='wrapper mt-36'
+          />
+        </>
+      )}
     </section>
   </main>
 </RootLayout>
 
 <script>
-  const searchInput = document.getElementById('q') as HTMLInputElement
-  const searchBtn = document.getElementById('search-btn') as HTMLButtonElement
-  const form = document.getElementById('form') as HTMLFormElement
+  const searchInput = document.querySelector('#q') as HTMLInputElement
+  const searchBtn = document.querySelector('#search-btn') as HTMLButtonElement
+  const form = document.querySelector('#form') as HTMLFormElement
 
   form.addEventListener('submit', e => {
-    if (searchInput.value.length < 2) e.preventDefault()
+    if (searchInput.value.length < 2) {
+      e.preventDefault()
+    }
   })
 
   searchInput.addEventListener('input', e => {

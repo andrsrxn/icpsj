@@ -1,12 +1,12 @@
-export const LANGUAGES: Record<string, { code: string; name: string }> = {
+export const LANGUAGES = {
   en: {
     code: 'en',
-    name: 'en'
+    name: 'en',
   },
   es: {
     code: 'es',
-    name: 'es'
-  }
+    name: 'es',
+  },
 } as const
 
 export type Route = string | Record<string, any>
@@ -28,8 +28,7 @@ export const ui = {
     prayer: 'Oración',
     privacy: 'Política de Privacidad',
     terms: 'Términos y Condiciones',
-    cookies: 'Política de Cookies',
-    contact: 'Contacto'
+    contact: 'Contacto',
   },
   en: {
     home: 'Home',
@@ -41,9 +40,8 @@ export const ui = {
     prayer: 'Prayer',
     privacy: 'Privacy Policy',
     terms: 'Terms and Conditions',
-    cookies: 'Cookies Policy',
-    contact: 'Contact'
-  }
+    contact: 'Contact',
+  },
 } as const
 
 export const defaultLang = 'es'
@@ -56,22 +54,20 @@ export const routes: Routes = {
       index: 'estudios',
       buscar: 'buscar',
       libros: {
-        index: 'libros'
+        index: 'libros',
       },
-      '[...slug]': '[...slug]'
+      '[...slug]': '[...slug]',
     },
     devocionales: {
       index: 'devocionales',
-      buscar: 'buscar'
+      buscar: 'buscar',
     },
-
     contacto: 'contacto',
     oracion: 'oracion',
     horarios: 'horarios',
     recursos: 'recursos',
     'politica-de-privacidad': 'politica-de-privacidad',
-    'politica-de-cookies': 'politica-de-cookies',
-    'terminos-y-condiciones': 'terminos-y-condiciones'
+    'terminos-y-condiciones': 'terminos-y-condiciones',
   },
   en: {
     'acerca-de': 'about',
@@ -79,19 +75,19 @@ export const routes: Routes = {
       index: 'studies',
       buscar: 'search',
       libros: {
-        index: 'books'
-      }
+        index: 'books',
+      },
+      '[...slug]': '[...slug]',
     },
     devocionales: {
       index: 'devotionals',
-      buscar: 'search'
+      buscar: 'search',
     },
     contacto: 'contact',
     oracion: 'prayer',
     horarios: 'schedule',
     recursos: 'resources',
     'politica-de-privacidad': 'privacy-policy',
-    'politica-de-cookies': 'cookies-policy',
-    'terminos-y-condiciones': 'terms-and-conditions'
-  }
+    'terminos-y-condiciones': 'terms-and-conditions',
+  },
 }

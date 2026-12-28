@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Heading from '@/components/typography/Heading.astro'
+import Text from '@/components/typography/Text.astro'
+import { cn } from '@/utils/theme'
+
+interface Props extends HTMLAttributes<'article'> {
+  title: string
+  description: string
+  icon: astroHTML.JSX.Element
+}
+const { title, description, icon: Icon, class: className, ...props } = Astro.props
+---
+
+<article
+  {...props}
+  class={cn(
+    'flex flex-col self-stretch gap-6 w-full md:max-w-[300px] lg:max-w-[280px] xl:max-w-[410px] p-20 rounded-lg shadow-base bg-surface relative overflow-hidden lg:hover:scale-104 transition-transform ease-base duration-base',
+
+    className
+  )}>
+  <Icon className='size-40 text-base-subtle mb-12' />
+  <Heading level={3} size='sm' tablet='base'>
+    {title}
+  </Heading>
+  <Text priority='secondary' size='sm' tablet='base' characters='sm' class='w-[90%]'>
+    {description}
+  </Text>
+</article>

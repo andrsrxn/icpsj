@@ -1,0 +1,27 @@
+---
+import { IconError500 } from '@andrsrxn/icons'
+import Heading from '@/components/typography/Heading.astro'
+import Text from '@/components/typography/Text.astro'
+import { getI18N } from '@/i18n'
+import { getLangFromUrl } from '@/i18n/utils'
+import RootLayout from '@/layouts/RootLayout.astro'
+import { generateSiteTitle } from '@/utils/meta'
+
+const lang = getLangFromUrl(Astro.url)
+const i18n = getI18N({ currentLocale: lang })
+---
+
+<RootLayout title={generateSiteTitle(i18n.error.title)} description={i18n.error.description}>
+  <main class='min-h-[75dvh] flex-1 flex items-center justify-center'>
+    <section class='wrapper h-full flex flex-col flex-initial gap-10'>
+      <span class='flex mx-auto items-center justify-center text-danger-base size-60 rounded-xl shadow-base bg-danger-subtler mb-6'>
+        <IconError500 className='size-48' />
+      </span>
+
+      <Heading center>{i18n.error.title}</Heading>
+      <Text center laptop='lg' priority='secondary'>
+        {i18n.error.description}
+      </Text>
+    </section>
+  </main>
+</RootLayout>

@@ -1,6 +1,6 @@
 ---
-import Link, { type Props as LinkProps } from '@/components/Link.astro'
 import Bible from '@/components/icons/Bible.astro'
+import Link, { type Props as LinkProps } from '@/components/Link.astro'
 import Text from '@/components/typography/Text.astro'
 import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils'
 import { cn } from '@/utils/theme'
@@ -26,11 +26,14 @@ const { amount, book, class: className, ...props } = Astro.props
   {...props}>
   <Bible class='size-82 -ml-10 2xl:size-[100px]' />
 
-  <div
-    class='group-hover:decoration group-hover:decoration-primary-subtle group-hover:underline space-y-4'>
-    <Text type='label' tv='lg'>{book}</Text>
+  <div class='group-hover:decoration-1 group-hover:decoration-primary-subtle group-hover:underline space-y-4'>
+    <Text type='label' desktop='lg'>
+      {book}
+    </Text>
     <div class='flex items-center gap-6'>
-      <Text type='label' class='text-primary-base'>{amount}</Text>
+      <Text type='label' class='text-primary-base'>
+        {amount}
+      </Text>
       <Text> Estudios</Text>
     </div>
   </div>

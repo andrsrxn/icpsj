@@ -1,7 +1,7 @@
 ---
-import { cn } from '@/utils/theme'
+import { IconPlus } from '@andrsrxn/icons'
 import type { HTMLAttributes } from 'astro/types'
-import { Plus } from '@lucide/astro'
+import { cn } from '@/utils/theme'
 
 interface Props extends HTMLAttributes<'details'> {
   label: string
@@ -18,15 +18,14 @@ const { class: className, open = false, label, ...props } = Astro.props
   )}
   {...props}
   open={open}>
-  <summary
-    class='text-label-base xl:text-label-lg xl:p-20 list-none cursor-pointer p-12 rounded-base flex items-center justify-between bg-surface hover:bg-surface-hover group-open:bg-surface-hover group-open:hover:bg-surface-active focus-visible:outline-focus'
-    >{label}
-    <Plus
-      class={cn(
-        'text-icon-primary size-icon-sm group-open:-rotate-45 transition-transform ease-base duration-base xl:size-icon-base '
+  <summary class='text-label-base xl:text-label-lg xl:p-20 list-none cursor-pointer p-12 rounded-base flex items-center justify-between bg-surface hover:bg-surface-hover group-open:bg-surface-hover group-open:hover:bg-surface-active focus-visible:outline-focus'>
+    {label}
+    <IconPlus
+      className={cn(
+        'text-primary-base size-icon-sm group-open:-rotate-45 transition-transform ease-base duration-base xl:size-icon-base '
       )}
-    /></summary
-  >
+    />
+  </summary>
   <div class='px-12 py-20 xl:p-20 space-y-18'>
     <slot />
   </div>

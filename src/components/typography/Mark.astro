@@ -1,9 +1,11 @@
 ---
-import { cn } from '@/utils/theme'
 import type { HTMLAttributes } from 'astro/types'
+import { cn } from '@/utils/theme'
 
 interface Props extends HTMLAttributes<'mark'> {}
 const { class: className, ...props } = Astro.props
 ---
 
-<mark class={cn('bg-details text-details text-body-inherit', className)} {...props}><slot /></mark>
+<mark class={cn('bg-details text-details text-body-inherit', className)} {...props}>
+  <slot />
+</mark>

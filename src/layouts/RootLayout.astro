@@ -1,12 +1,8 @@
 ---
 import Head, { type Props as HeadProps } from '@/components/Head.astro'
 import Header from '@/components/header/Header.astro'
-import '../styles/base.css'
+import '../styles/global.css'
 import 'aos/dist/aos.css'
-
-import '@fontsource-variable/open-sans'
-import '@fontsource/merriweather/700.css'
-import '@fontsource/merriweather/900.css'
 import Footer from '@/components/footer/Footer.astro'
 import { getLangFromUrl } from '@/i18n/utils'
 
@@ -16,9 +12,11 @@ const { title, description, image, preload } = Astro.props
 const lang = getLangFromUrl(Astro.url)
 ---
 
-<html lang={lang} class='dark'>
+<html lang={lang} class={'dark'} style={'color-scheme: dark light;'}>
   <head>
-    <Head title={title} description={description} image={image} preload={preload} />
+    <Head title={title} description={description} image={image} preload={preload}>
+      <slot name='schema' slot='schema' />
+    </Head>
   </head>
 
   <body>
@@ -31,7 +29,7 @@ const lang = getLangFromUrl(Astro.url)
 
       AOS.init({
         once: true,
-        offset: 50
+        offset: 50,
       })
     </script>
   </body>

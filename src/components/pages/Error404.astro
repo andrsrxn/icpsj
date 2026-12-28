@@ -1,4 +1,5 @@
 ---
+import { IconError404 } from '@andrsrxn/icons'
 import Link from '@/components/Link.astro'
 import Heading from '@/components/typography/Heading.astro'
 import Text from '@/components/typography/Text.astro'
@@ -13,11 +14,15 @@ const translatePath = useTranslatedPath(lang)
 ---
 
 <RootLayout title={generateSiteTitle(i18n.notFound.title)} description={i18n.notFound.description}>
-  <main class='min-h-[70dvh] flex-1 flex items-center justify-center'>
-    <section class='container-grid h-full flex flex-col flex-initial gap-6'>
-      <Text center type='label' size='3xl' class='text-primary-base'>404</Text>
+  <main class='min-h-[75dvh] flex-1 flex items-center justify-center'>
+    <section class='wrapper h-full flex flex-col flex-initial gap-10'>
+      <span class='flex mx-auto items-center justify-center text-danger-base size-60 rounded-xl shadow-base bg-danger-subtler mb-6'>
+        <IconError404 className='size-48' />
+      </span>
       <Heading center>{i18n.notFound.title}</Heading>
-      <Text center laptop='lg'>{i18n.notFound.description}</Text>
+      <Text center laptop='lg' priority='secondary'>
+        {i18n.notFound.description}
+      </Text>
 
       <Link full icon href={translatePath('/')} class='mt-12'>
         {i18n.common.actions.backToHome}

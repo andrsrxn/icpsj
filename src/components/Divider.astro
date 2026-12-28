@@ -1,44 +1,44 @@
 ---
-import { cn } from '@/utils/theme'
 import type { HTMLAttributes } from 'astro/types'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from '@/utils/theme'
 
 const dividerVariants = cva('bg-base-bold shrink-0 self-stretch block', {
   variants: {
     full: {
-      true: ''
+      true: '',
     },
     direction: {
       y: 'w-2',
-      x: ''
-    }
+      x: '',
+    },
   },
   compoundVariants: [
     {
       full: false,
       direction: 'y',
-      class: 'h-[95%] my-auto'
+      class: 'h-[95%] my-auto',
     },
     {
       full: false,
       direction: 'x',
-      class: 'w-[95%] mx-auto'
+      class: 'w-[95%] mx-auto',
     },
     {
       full: true,
       direction: 'y',
-      class: 'h-full'
+      class: 'h-full',
     },
     {
       full: true,
       direction: 'x',
-      class: 'w-full'
-    }
+      class: 'w-full',
+    },
   ],
   defaultVariants: {
     full: false,
-    direction: 'x'
-  }
+    direction: 'x',
+  },
 })
 
 interface Props extends HTMLAttributes<'hr'>, VariantProps<typeof dividerVariants> {}

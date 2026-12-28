@@ -11,12 +11,11 @@ const { href, class: className, ...props } = Astro.props
 
 const { pathname } = Astro.url
 
-const subpath = pathname.match(/[^\/]+/g)
-const root = subpath ? (lang !== defaultLang ? subpath[1] : subpath[0]) : ''
+const subpath = pathname.match(/[^/]+/g)
+const root = subpath ? (lang === defaultLang ? subpath[0] : subpath[1]) : ''
 
 const isActive =
-  href === pathname ||
-  (lang !== defaultLang ? href === '/' + lang + '/' + root : href === '/' + root)
+  href === pathname || (lang === defaultLang ? href === `/${root}` : href === `/${lang}/${root}`)
 ---
 
 <Link

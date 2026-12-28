@@ -1,6 +1,6 @@
 ---
-import { cn } from '@/utils/theme'
 import type { HTMLAttributes } from 'astro/types'
+import { cn } from '@/utils/theme'
 
 interface Props extends HTMLAttributes<'div'> {
   lat: number
@@ -21,26 +21,25 @@ const { lat, lng, zoom, popup = false, popupContent = '', class: className, ...p
   data-lng={lng}
   data-zoom={zoom}
   data-popup={popup}
-  data-popup-content={popup && popupContent}>
-</div>
+  data-popup-content={popup && popupContent}></div>
 
 <script>
   import L from 'leaflet'
   import 'leaflet/dist/leaflet.css'
 
-  const map = document.getElementById('map') as HTMLDivElement
-  const lat = parseFloat(map.dataset.lat!)
-  const lng = parseFloat(map.dataset.lng!)
-  const zoom = parseInt(map.dataset.zoom!)
+  const map = document.querySelector('#map') as HTMLDivElement
+  const lat = Number.parseFloat(map.dataset.lat ?? '')
+  const lng = Number.parseFloat(map.dataset.lng ?? '')
+  const zoom = Number.parseInt(map.dataset.zoom ?? '', 10)
 
   const leaflet = L.map('map', {
     zoom,
-    preferCanvas: true
+    preferCanvas: true,
   }).panTo(new L.LatLng(lat, lng))
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(leaflet)
   L.marker([lat, lng]).addTo(leaflet)
 
