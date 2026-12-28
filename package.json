@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "pnpm i18n:generate && astro build",
     "preview": "astro build && astro dev",
     "lint": "biome check",
     "lint:check": "biome ci",
