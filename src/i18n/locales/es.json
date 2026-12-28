@@ -2,7 +2,7 @@
   "common": {
     "site": {
       "description": "Iglesia evangélica guatemalteca que comparte el amor y la palabra de Dios. Vive la fe, la adoración y la comunidad.",
-      "keywords": "estudios bíblicos, iglesia Guatemala, conocimiento a Dios, iglesia la presencia del señor jesus, la presencia del señor jesus"
+      "keywords": "estudios bíblicos, iglesia Guatemala, conocimiento de Dios, la Presencia del Señor Jesus"
     },
     "links": {
       "home": "Inicio",
@@ -27,7 +27,7 @@
       "share": "Compartir",
       "shareVerse": "Compartir Versículo",
       "download": "Descargar",
-      "downloadImage": "Descargar Imágen",
+      "downloadImage": "Descargar Imagen",
       "donate": "Ofrendar/Donar",
       "shareOn": "Compartir en",
       "seeAllStudies": "Ver todos los estudios",
@@ -56,12 +56,12 @@
         "placeholder": "nombre@ejemplo.com"
       },
       "phone": {
-        "label": "Número Telefónico",
+        "label": "Número de Teléfono",
         "placeholder": "+502 5555-5555"
       },
       "message": {
         "label": "Mensaje",
-        "placeholder": "Explica más a fondo tu mensaje..."
+        "placeholder": "Cuéntanos más sobre tu mensaje..."
       },
       "prayer": {
         "from": {
@@ -82,15 +82,15 @@
       "termsAndPrivacy": {
         "label": "He leído y acepto la <0>Política de Privacidad</0> y los <1>Términos y Condiciones</1> del sitio web"
       },
-      "successContact": "Mensaje enviado exitosamente. Nos estaremos comunicando contigo lo más pronto posible.",
-      "successPrayer": "Petición enviada exitosamente. Estaremos orando por tu necesidad.",
+      "successContact": "Mensaje enviado correctamente. Nos estaremos comunicando contigo lo más pronto posible.",
+      "successPrayer": "Petición enviada correctamente. Estaremos orando por tu necesidad.",
       "errorContact": "Error al enviar el mensaje. Inténtalo de nuevo más tarde.",
       "errorPrayer": "Error al enviar la petición. Inténtalo de nuevo más tarde."
     },
     "images": {
-      "og": "Logo principal con representación de iglesia adorando",
+      "og": "Logo principal con representación de iglesia en adoración",
       "avatarCard": "Representación de la fotografía",
-      "verseModal": "Imágen generada con el versículo en la parte superior y el logo de la iglesia en la parte inferior"
+      "verseModal": "Imagen generada con el versículo en la parte superior y el logo de la iglesia en la parte inferior"
     },
     "donation": {
       "title": "¿Deseas apoyar a la iglesia?",
@@ -141,7 +141,7 @@
     "sections": {
       "work": {
         "title": "Sirviendo con Propósito",
-        "description": "Acompañamos a cada persona y familia para el cuidado espiritual en nuestra comunidad.",
+        "description": "Acompañamos a cada persona y familia en su crecimiento y cuidado espiritual dentro de nuestra comunidad.",
         "areas": {
           "preach": {
             "title": "Predicación y Enseñanza",
@@ -171,7 +171,7 @@
       },
       "studies": {
         "title": "Estudios Bíblicos",
-        "description": "Amplia tu conocimiento espiritual por medio de múltiples escenarios que nos comparte la palabra"
+        "description": "Amplía tu conocimiento espiritual por medio de diversos temas que nos enseña la Palabra de Dios."
       },
       "extra": {
         "title": "Acerquémonos al Señor",
@@ -191,7 +191,7 @@
     "sections": {
       "leadership": {
         "title": "Liderazgo",
-        "description": "Pastores que guían y enseñan a nuestra iglesia la palabra de Dios",
+        "description": "Pastores que guían a nuestra iglesia y enseñan la Palabra de Dios.",
         "pastors": {}
       },
       "church": {
@@ -199,8 +199,8 @@
         "description": "\"Sed hacedores de la palabra, y no tan solamente oidores...\" -Santiago 1:22 RV60",
         "history": {
           "title": "Acerca de",
-          "description_1": "Somos una iglesia cristiana en línea, formada por creyentea que siguen a Jesucristo como Señor y Salvador. Nos reunimos a través de medios digitales para predicar la Palabra de Dios.",
-          "description_2": "Desde el 2021, hemos sido un espacio de acompañamiento espiritual para quienes buscan una relación más profunda con Dios."
+          "description_1": "Somos una iglesia cristiana en línea, formada por creyentes que reconocen a Jesucristo como Señor y Salvador. Nos reunimos a través de medios digitales para predicar la Palabra de Dios.",
+          "description_2": "Desde 2021, hemos sido un espacio de acompañamiento espiritual para quienes buscan una relación más profunda con Dios."
         },
         "mision": {
           "title": "Misión",
@@ -296,14 +296,14 @@
     },
     "sections": {
       "lecture": {
-        "description": "Herramientas para leer y estudiar la biblia en cualquier lugar",
+        "description": "Herramientas para leer y estudiar la Biblia en cualquier lugar",
         "title": "Lectura",
-        "esword": "Leer y estudiar la biblia offline",
+        "esword": "Leer y estudiar la Biblia offline",
         "brc": "Referencias bíblicas por versículo y capítulo",
-        "bg": "Leer y estudiar la biblia online",
+        "bg": "Leer y estudiar la Biblia online",
         "openlp": "Presentaciones para prédicas y enseñanzas",
         "hosanna": "Biblia en texto y audio dramatizado en cientos de idiomas",
-        "bibliaTodo": "Curiosidades bíblicas y hechos interesantes para estudiar y compartir",
+        "bibliaTodo": "Curiosidades y datos bíblicos interesantes para estudiar y compartir",
         "stepBible": "Lectura e investigación con textos originales, vocabulario, diccionario y más",
         "openBible": "Mapas bíblicos e imágenes para conocer dónde ocurre cada libro"
       }
@@ -313,7 +313,7 @@
     "title": "Estudios por Libro",
     "meta": {
       "title": "Estudios por Libro",
-      "description": "Facilíta tu aprendizaje leyendo por libro con sus estudios espécificos"
+      "description": "Facilita tu aprendizaje leyendo cada libro junto con sus estudios específicos."
     }
   },
   "devotionals": {
@@ -337,7 +337,7 @@
       },
       "dataCollected": {
         "title": "2. Datos personales que recopilamos",
-        "intro": "Recopilamos únicamente la información que decides proporcionarnos voluntariamente a través de nuestros formularios y los datos técnicos mínimos necesarios para el funcionamiento y análisis básico del sitio:",
+        "intro": "Recopilamos únicamente la información que decides proporcionarnos voluntariamente a través de nuestros formularios y los datos técnicos mínimos necesarios para el funcionamiento y el análisis básico del sitio:",
         "items": [
           "<0>Formulario de petición de oración:</0> nombre de quien envía la petición, nombre de la persona por quien se ora, motivo de oración, correo electrónico, número de teléfono (opcional) y el mensaje de la petición.",
           "<0>Formulario de contacto:</0> nombre, correo electrónico y mensaje.",
@@ -348,7 +348,7 @@
         "title": "3. Finalidad del uso de la información",
         "intro": "Utilizamos tus datos exclusivamente para los siguientes fines:",
         "items": [
-          "Recibir, leer y dar seguimiento pastoral a las peticiones de oración enviadas por la congregación o visitantes.",
+          "Recibir, leer y dar seguimiento pastoral de las peticiones de oración enviadas por miembros de la congregación o visitantes.",
           "Responder a las consultas, mensajes y solicitudes enviadas mediante el formulario de contacto.",
           "Mantener la seguridad, estabilidad y el rendimiento técnico del sitio web.",
           "Obtener métricas generales y agregadas de uso del sitio para mejorar nuestros estudios y contenidos."
