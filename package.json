@@ -11,7 +11,7 @@
     "lint:check": "biome ci",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "type:check": "tsc",
+    "type:check": "astro sync && tsc",
     "i18n:generate": "node scripts/generate-en-pages.mjs"
   },
   "engines": {
