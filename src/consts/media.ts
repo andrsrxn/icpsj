@@ -1,20 +1,14 @@
 export const IMAGES_PATHS = {
-  general: '/images',
-  studies: '/images/studies',
-  devotionals: '/images/devotionals',
   templates: '/images/templates',
-  resources: '/images/resources',
-  logos: '/logos',
+  general: '/images',
   fallbacks: '/images/fallbacks',
+  logos: '/logos',
 }
 
 export const IMAGES = {
   backgrounds: {
     grainVertical: `${IMAGES_PATHS.general}/gain-background-vertical.webp`,
     grainHorizontal: `${IMAGES_PATHS.general}/gain-background-horizontal.webp`,
-  },
-  studies: {
-    bible: `${IMAGES_PATHS.studies}/bible.webp`,
   },
   seo: {
     bannerOg: '/banner-og.jpg',
@@ -26,16 +20,18 @@ export const IMAGES = {
   },
   resources: {
     logos: {
-      bibleGateway: `${IMAGES_PATHS.resources}/logos/bible-gateaway.webp`,
-      referenciaCruzada: `${IMAGES_PATHS.resources}/logos/biblia-referencia-cruzada.webp`,
-      eSword: `${IMAGES_PATHS.resources}/logos/esword.webp`,
-      hosanna: `${IMAGES_PATHS.resources}/logos/hosanna.webp`,
-      stepBible: `${IMAGES_PATHS.resources}/logos/stepbible.webp`,
-      bibliaTodo: `${IMAGES_PATHS.resources}/logos/bibliatodo.webp`,
-      openBible: `${IMAGES_PATHS.resources}/logos/openbible.webp`,
-      openLp: `${IMAGES_PATHS.resources}/logos/openlp.webp`,
+      bibleGateway:
+        'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489632/bible-gateaway.webp',
+      referenciaCruzada:
+        'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489633/biblia-referencia-cruzada.webp',
+      eSword: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489634/esword.webp',
+      hosanna: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489635/hosanna.webp',
+      stepBible: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489632/stepbible.webp',
+      bibliaTodo: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489634/bibliatodo.webp',
+      openBible: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489636/openbible.webp',
+      openLp: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489637/openlp.webp',
     },
-    bible: `${IMAGES_PATHS.resources}/bible.webp`,
+    bible: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489664/bible.webp',
   },
   logos: {
     logo: `${IMAGES_PATHS.logos}/logo.svg`,
@@ -52,14 +48,16 @@ export const IMAGES = {
   },
 
   general: {
-    library: `${IMAGES_PATHS.general}/library.webp`,
-    group: `${IMAGES_PATHS.general}/group.webp`,
-    readingBible: `${IMAGES_PATHS.general}/reading-bible.webp`,
-    auditoriumFull: `${IMAGES_PATHS.general}/auditorium-full.webp`,
-    handsAdoration: `${IMAGES_PATHS.general}/hands-adoration.webp`,
-    teaching: `${IMAGES_PATHS.general}/teaching.webp`,
-    preach: `${IMAGES_PATHS.general}/preach.webp`,
-    preach2: `${IMAGES_PATHS.general}/preach-2.webp`,
+    library: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489989/library.webp',
+    group: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489927/group.webp',
+    readingBible: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489991/reading-bible.webp',
+    auditoriumFull:
+      'https://res.cloudinary.com/b0zwkeow/image/upload/v1798490005/auditorium-full.webp',
+    handsAdoration:
+      'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489931/hands-adoration.webp',
+    teaching: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489733/teaching.webp',
+    preach: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489731/preach.webp',
+    preach2: 'https://res.cloudinary.com/b0zwkeow/image/upload/v1798489730/preach-2.webp',
   },
   avatars: {
     jesus: '',
