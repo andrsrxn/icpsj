@@ -1,10 +1,10 @@
-<img src="./public/logos/symbol.svg" alt="Logo ICPSJ" width="80" />
+<img src="./_assets/symbol.svg" alt="Logo ICPSJ" width="40" />
 
 # Iglesia de Cristo La Presencia del Señor Jesús (ICPSJ)
 
-Demo Website (Blog) for showcase the different sections and functionalities.
+Blog website for a Guatemalan Christian Church.
 
-![Website banner](https://res.cloudinary.com/dq5nfyajn/image/upload/v1765561600/banner-small_mwmvb0.webp)
+![Website banner](./_assets/banner-small.webp)
 
 ## Features
 
@@ -18,8 +18,8 @@ Demo Website (Blog) for showcase the different sections and functionalities.
 
 ## Tech Stack
 
-- Astro 5 with content collections
+- Astro 7 with content collections
 - Tailwind CSS 4
-- TypeScript 5
+- TypeScript 7
 - Node.js 24
 - Vercel

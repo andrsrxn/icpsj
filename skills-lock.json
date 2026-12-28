@@ -1,0 +1,42 @@
+{
+  "skills": {
+    "accessibility": {
+      "computedHash": "",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "andrsrxn-icons": {
+      "commit": "c75d4d39fc6b4b8765495d28422f47d39f1d6e7d",
+      "computedHash": "35da4db959a2fff6682ade0e97e5c9b25e636beb810e689d4fa4b01dc2200f5b",
+      "skillPath": "skills/andrsrxn-icons/SKILL.md",
+      "source": "andrsrxn/icons",
+      "sourceType": "github"
+    },
+    "astro": {
+      "computedHash": "",
+      "source": "astrolicious/agent-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "deploy-to-vercel": {
+      "computedHash": "",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "seo": {
+      "computedHash": "",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "tailwind-css-patterns": {
+      "computedHash": "",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "autoskills-registry"
+    },
+    "vite": {
+      "computedHash": "",
+      "source": "antfu/skills",
+      "sourceType": "autoskills-registry"
+    }
+  },
+  "version": 2
+}
