@@ -32,6 +32,7 @@
     "@fontsource-variable/merriweather-sans": "5.3.1",
     "@fontsource-variable/open-sans": "5.3.1",
     "@fontsource/merriweather": "5.3.1",
+    "@vercel/analytics": "2.0.1",
     "aos": "2.3.4",
     "astro": "7.5.3",
     "class-variance-authority": "0.7.1",

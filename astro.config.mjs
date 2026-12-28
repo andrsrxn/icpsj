@@ -66,9 +66,5 @@ export default defineConfig({
   ],
   adapter: vercel({
     imageService: false,
-
-    webAnalytics: {
-      enabled: true,
-    },
   }),
 })
