@@ -126,7 +126,9 @@
       "prev": "Previous",
       "resultsFor": "Results for",
       "emptyResultsTitle": "No results found",
-      "emptyResultsDescription": "Try searching with different criteria"
+      "emptyResultsDescription": "Try searching with different criteria",
+      "emptyStudies": "No studies yet",
+      "emptyStudiesDescription": "Will be available soon"
     }
   },
   "notFound": {

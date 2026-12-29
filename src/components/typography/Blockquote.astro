@@ -13,5 +13,5 @@ const { class: className, cite, ...props } = Astro.props
   <Text type='label' class='leading-heading' size='2xl' tablet='3xl' tv='4xl' characters='sm'>
     <slot />
   </Text>
-  {cite && <cite class='italic text-base-subtle text-body-base 2xl:text-body-lg'>— {cite}</cite>}
+  {cite && <cite class='text-base-subtle text-body-base 2xl:text-body-lg'>— {cite}</cite>}
 </blockquote>
