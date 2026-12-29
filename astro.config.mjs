@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      changefreq: 'monthly',
+      changefreq: 'weekly',
       i18n: {
         defaultLocale: 'es',
         locales: {
