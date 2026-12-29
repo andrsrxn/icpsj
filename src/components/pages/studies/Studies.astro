@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { IconBookDashed } from '@andrsrxn/icons'
 import Button from '@/components/Button.astro'
 import Divider from '@/components/Divider.astro'
 import FormattedDate from '@/components/FormattedDate.astro'
@@ -17,6 +18,7 @@ import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils'
 import RootLayout from '@/layouts/RootLayout.astro'
 import { formatSlug } from '@/utils/articles'
 import { generateSiteTitle } from '@/utils/meta'
+import { cn } from '@/utils/theme'
 
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
@@ -53,115 +55,132 @@ const formatedFirstSlug = formatSlug(posts[0]?.id ?? '')
       <Text center desktop='lg' priority='secondary' characters='sm'>
         {i18n.studies.meta.description}
       </Text>
-      <div class='wrapper md:max-w-screen-sm mb-24 pt-24'>
-        <form action={`${translatePath('/estudios/buscar')}`} class='relative' id='form'>
-          <Label class='sr-only' for='q'>
-            {i18n.common.form.search.label}
-          </Label>
-          <InputSearch
-            placeholder={i18n.common.form.search.placeholder}
-            id='q'
-            name='q'
-            value=''
-            class='pr-[110px] search-none'
-          />
-          <Button
-            id='search-btn'
-            class='[&.active]:flex hidden absolute top-[50%] -translate-y-[50%] right-2'
-            size='sm'>
-            {i18n.common.actions.search}
-          </Button>
-        </form>
-      </div>
-      <div class='overflow-hidden'>
-        <div class='flex gap-12 2xl:gap-20 items-center md:justify-center pt-18 overflow-y-auto scrollbar-hidden p-4'>
-          {books.map(book => (
-            <BookCard book={book} />
-          ))}
+      {posts.length > 0 ? (
+        <>
+          <div class='wrapper md:max-w-screen-sm mb-24 pt-24'>
+            <form action={`${translatePath('/estudios/buscar')}`} class='relative' id='form'>
+              <Label class='sr-only' for='q'>
+                {i18n.common.form.search.label}
+              </Label>
+              <InputSearch
+                placeholder={i18n.common.form.search.placeholder}
+                id='q'
+                name='q'
+                value=''
+                class='pr-[110px] search-none'
+              />
+              <Button
+                id='search-btn'
+                class='[&.active]:flex hidden absolute top-[50%] -translate-y-[50%] right-2'
+                size='sm'>
+                {i18n.common.actions.search}
+              </Button>
+            </form>
+          </div>
+          <div class='overflow-hidden'>
+            <div class='flex gap-12 2xl:gap-20 items-center md:justify-center pt-18 overflow-y-auto scrollbar-hidden p-4'>
+              {books.map(book => (
+                <BookCard book={book} />
+              ))}
 
-          <Link
-            href={translatePath('/estudios/libros')}
-            class='size-82 shrink-0 bg-surface rounded-full text-label-sm leading-md items-center justify-center p-4 text-center'>
-            {i18n.common.actions.seeAllBooks}
-          </Link>
-        </div>
-      </div>
+              <Link
+                href={translatePath('/estudios/libros')}
+                class='size-82 shrink-0 bg-surface rounded-full text-label-sm leading-md items-center justify-center p-4 text-center'>
+                {i18n.common.actions.seeAllBooks}
+              </Link>
+            </div>
+          </div>
+        </>
+      ) : null}
     </section>
     <section class='pb-82 md:pt-44 bg-surface'>
-      <div class='grid gap-28 2xl:gap-36'>
-        <article class='group w-full mx-auto md:max-w-screen-md md:w-[90%] lg:max-w-screen-lg xl:max-w-screen-lg 2xl:max-w-screen-xl md:bg-base rounded-xl lg:border lg:flex animate-fade-up animate-duration-base animate-ease-base'>
-          <Link
-            wrapper
-            href={`${translatePath('/estudios')}/${formatedFirstSlug}`}
-            class='flex-col w-full lg:flex-row'>
-            <div class='relative overflow-hidden bg-base-bold lg:rounded-l-xl lg:w-[50%] 2xl:w-[45%] h-full'>
-              <Image
-                src={`${posts[0]?.data.imageSrc}`}
-                alt={posts[0]?.data.imageAlt ?? ''}
-                class='h-[350px] md:h-[450px] lg:h-[300px] xl:h-[350px] md:rounded-0 w-full object-cover object-center group-hover:scale-104 transition-transform ease-base duration-base'
-              />
-            </div>
-
-            <div class='flex flex-col gap-6 lg:gap-12 lg:w-[55%] wrapper py-28 lg:p-32 2xl:p-44'>
-              <div class='flex items-center gap-12 my-4'>
-                <div class='bg-primary-subtler py-1 outline outline-primary-base px-8 rounded-sm'>
-                  <Text size='xs' class='text-primary-base'>
-                    {posts[0]?.data.book}
-                  </Text>
-                </div>
-                <FormattedDate
-                  date={posts[0]?.data.createdAt ?? new Date()}
-                  class='text-base-subtle text-body-sm'
+      {posts.length > 0 ? (
+        <div class='grid gap-28 2xl:gap-36'>
+          <article class='group w-full mx-auto md:max-w-screen-md md:w-[90%] lg:max-w-screen-lg xl:max-w-screen-lg 2xl:max-w-screen-xl md:bg-base rounded-xl lg:border lg:flex animate-fade-up animate-duration-base animate-ease-base'>
+            <Link
+              wrapper
+              href={`${translatePath('/estudios')}/${formatedFirstSlug}`}
+              class='flex-col w-full lg:flex-row'>
+              <div class='relative overflow-hidden bg-base-bold lg:rounded-l-xl lg:w-[50%] 2xl:w-[45%] h-full'>
+                <Image
+                  src={`${posts[0]?.data.imageSrc}`}
+                  alt={posts[0]?.data.imageAlt ?? ''}
+                  class='h-[350px] md:h-[450px] lg:h-[300px] xl:h-[350px] md:rounded-0 w-full object-cover object-center group-hover:scale-104 transition-transform ease-base duration-base'
                 />
               </div>
-              <Heading
-                level={2}
-                class='group-hover:decoration-1 group-hover:decoration-primary-subtle group-hover:underline'
-                size='sm'
-                tablet='base'
-                desktop='lg'>
-                {posts[0]?.data.title}
-              </Heading>
-              <Text
-                priority='secondary'
-                class='line-clamp-2 group-hover:decoration-1 group-hover:decoration-primary-subtle group-hover:underline'
-                characters='sm'
-                size='sm'
-                tablet='base'
-                desktop='lg'>
-                {posts[0]?.data.description}
-              </Text>
-            </div>
-          </Link>
-        </article>
-        <Divider class='wrapper' />
-        <div class='wrapper grid gap-48 md:grid-cols-2 md:gap-x-28 xl:grid-cols-3' id='posts'>
-          {postPerPage.slice(currentPage === 1 ? 1 : 0).map(post => {
-            const formatedSlug = formatSlug(post.id)
 
-            return (
-              <StudieCard
-                book={post.data.book}
-                createdAt={post.data.createdAt}
-                updatedAt={post.data.updatedAt}
-                slug={formatedSlug}
-                title={post.data.title}
-                description={post.data.description}
-                imageSrc={post.data.imageSrc}
-                imageAlt={post.data.imageAlt}
-              />
-            )
-          })}
+              <div class='flex flex-col gap-6 lg:gap-12 lg:w-[55%] wrapper py-28 lg:p-32 2xl:p-44'>
+                <div class='flex items-center gap-12 my-4'>
+                  <div class='bg-primary-subtler py-1 outline outline-primary-base px-8 rounded-sm'>
+                    <Text size='xs' class='text-primary-base'>
+                      {posts[0]?.data.book}
+                    </Text>
+                  </div>
+                  <FormattedDate
+                    date={posts[0]?.data.createdAt ?? new Date()}
+                    class='text-base-subtle text-body-sm'
+                  />
+                </div>
+                <Heading
+                  level={2}
+                  class='group-hover:decoration-1 group-hover:decoration-primary-subtle group-hover:underline'
+                  size='sm'
+                  tablet='base'
+                  desktop='lg'>
+                  {posts[0]?.data.title}
+                </Heading>
+                <Text
+                  priority='secondary'
+                  class='line-clamp-2 group-hover:decoration-1 group-hover:decoration-primary-subtle group-hover:underline'
+                  characters='sm'
+                  size='sm'
+                  tablet='base'
+                  desktop='lg'>
+                  {posts[0]?.data.description}
+                </Text>
+              </div>
+            </Link>
+          </article>
+          <Divider class='wrapper' />
+          <div class='wrapper grid gap-48 md:grid-cols-2 md:gap-x-28 xl:grid-cols-3' id='posts'>
+            {postPerPage.slice(currentPage === 1 ? 1 : 0).map(post => {
+              const formatedSlug = formatSlug(post.id)
+
+              return (
+                <StudieCard
+                  book={post.data.book}
+                  createdAt={post.data.createdAt}
+                  updatedAt={post.data.updatedAt}
+                  slug={formatedSlug}
+                  title={post.data.title}
+                  description={post.data.description}
+                  imageSrc={post.data.imageSrc}
+                  imageAlt={post.data.imageAlt}
+                />
+              )
+            })}
+          </div>
+          <Pagination
+            currentPage={currentPage}
+            isFirstPage={currentPage === 1}
+            isLastPage={currentPage === totalPages}
+            totalPages={totalPages}
+            url={translatePath('/estudios')}
+            class='wrapper mt-20'
+          />
         </div>
-        <Pagination
-          currentPage={currentPage}
-          isFirstPage={currentPage === 1}
-          isLastPage={currentPage === totalPages}
-          totalPages={totalPages}
-          url={translatePath('/estudios')}
-          class='wrapper mt-20'
-        />
-      </div>
+      ) : (
+        <div
+          class={cn(
+            'wrapper flex items-center justify-center rounded-base max-w-screen-sm p-20 h-[300px] flex-col gap-8'
+          )}>
+          <IconBookDashed className='size-icon-lg text-base-subtler scale-200 mb-32' />
+          <Text type='label' size='lg'>
+            {i18n.common.labels.emptyStudies}
+          </Text>
+          <Text priority='secondary'>{i18n.common.labels.emptyStudiesDescription}</Text>
+        </div>
+      )}
     </section>
   </main>
 </RootLayout>
