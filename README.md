@@ -7,12 +7,14 @@ Blog website for a Guatemalan Christian Church.
 ## Features
 
 - Information about the church.
+- Blog posts.
 - Events.
 - Schedules.
 - Locations.
-- Contact and donation information.
-- Blog posts.
+- Contact information.
+- Requesting prayers.
 - English and Spanish version.
+- Bot protection.
 
 ## Tech Stack
 
@@ -21,3 +23,7 @@ Blog website for a Guatemalan Christian Church.
 - TypeScript 7
 - Node.js 24
 - Vercel
+- Resend
+- andrsrxn/icons
+- Leaflet
+- Custom i18n
