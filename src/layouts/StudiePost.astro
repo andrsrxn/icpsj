@@ -15,7 +15,6 @@ import ArticleSchema from '@/components/schemas/ArticleSchema.astro'
 import StudieCard from '@/components/studies/StudieCard.astro'
 import Heading from '@/components/typography/Heading.astro'
 import Text from '@/components/typography/Text.astro'
-import { IMAGES_PATHS } from '@/consts/media'
 import { getI18N } from '@/i18n'
 import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils'
 import RootLayout from '@/layouts/RootLayout.astro'
@@ -135,7 +134,7 @@ const shareLinks = {
         </div>
         <div class='mt-20'>
           <Image
-            src={`${IMAGES_PATHS.studies}/${imageSrc}`}
+            src={`${imageSrc}`}
             alt={imageAlt}
             class='aspect-video rounded-none lg:rounded-xl object-cover md:max-w-screen-lg max-w-screen-md mx-auto lg:w-[90%] animate-fade-up animate-duration-base animate-ease-base'
           />

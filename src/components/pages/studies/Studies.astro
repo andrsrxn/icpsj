@@ -96,7 +96,7 @@ const formatedFirstSlug = formatSlug(posts[0]?.id ?? '')
             class='flex-col w-full lg:flex-row'>
             <div class='relative overflow-hidden bg-base-bold lg:rounded-l-xl lg:w-[50%] 2xl:w-[45%] h-full'>
               <Image
-                src={`/images/studies/${posts[0]?.data.imageSrc}`}
+                src={`${posts[0]?.data.imageSrc}`}
                 alt={posts[0]?.data.imageAlt ?? ''}
                 class='h-[350px] md:h-[450px] lg:h-[300px] xl:h-[350px] md:rounded-0 w-full object-cover object-center group-hover:scale-104 transition-transform ease-base duration-base'
               />

@@ -9,7 +9,6 @@ import Threads from '@/components/icons/Threads.astro'
 import TikTok from '@/components/icons/TikTok.astro'
 import WhatsApp from '@/components/icons/WhatsApp.astro'
 import LinkButton from '@/components/LinkButton.astro'
-import DonationBanner from '@/components/sections/DonationBanner.astro'
 import Heading from '@/components/typography/Heading.astro'
 import Text from '@/components/typography/Text.astro'
 import { COMPANY } from '@/consts'
@@ -25,7 +24,6 @@ const i18n = getI18N({ currentLocale: lang })
 const translatePath = useTranslatedPath(lang)
 ---
 
-<DonationBanner />
 <footer {...props} class='bg-base-subtle pt-28'>
   <div class='wrapper'>
     <div class='mt-20 grid gap-x-16 gap-y-44 grid-cols-2 md:grid-cols-3 xl:grid-cols-4 lg:gap-x-52'>
