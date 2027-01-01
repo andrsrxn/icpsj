@@ -21,6 +21,8 @@ import RootLayout from '@/layouts/RootLayout.astro'
 import { formatSlug } from '@/utils/articles'
 import FormattedDate from '../components/FormattedDate.astro'
 
+import 'photoswipe/style.css'
+
 const lang = getLangFromUrl(Astro.url)
 const i18n = getI18N({ currentLocale: lang })
 const translatePath = useTranslatedPath(lang)
@@ -54,7 +56,7 @@ const shareLinks = {
   <main>
     <article>
       <section class='grid gap-12 pt-44'>
-        <div class='max-w-screen-md grid gap-10 wrapper'>
+        <div class='max-w-screen-md grid gap-12 wrapper'>
           <div class='flex items-center gap-12 md:gap-20 mb-12'>
             <Link wrapper href={`${translatePath('/estudios/libros')}/${book.toLocaleLowerCase()}`}>
               <div class='bg-primary-subtler hover:bg-primary-subtler-hover py-1 outline outline-primary-base px-8 rounded-sm'>
@@ -203,33 +205,34 @@ const shareLinks = {
           </div>
         </div>
       </section>
+      {posts.length > 3 ? (
+        <section class='py-96 bg-surface'>
+          <div class='wrapper'>
+            <Heading size='sm' level={2} tablet='base'>
+              {i18n.common.labels.recomendations}
+            </Heading>
 
-      <section class='py-96 bg-surface'>
-        <div class='wrapper'>
-          <Heading size='sm' level={2} tablet='base'>
-            {i18n.common.labels.recomendations}
-          </Heading>
+            <div class='grid gap-32 md:grid-cols-2 md:gap-x-16 lg:grid-cols-3 mt-24'>
+              {posts.slice(0, 3).map(post => {
+                const formatedSlug = formatSlug(post.id)
 
-          <div class='grid gap-32 md:grid-cols-2 md:gap-x-16 lg:grid-cols-3 mt-24'>
-            {posts.slice(0, 3).map(post => {
-              const formatedSlug = formatSlug(post.id)
-
-              return (
-                <StudieCard
-                  book={post.data.book}
-                  createdAt={post.data.createdAt}
-                  updatedAt={post.data.updatedAt}
-                  slug={formatedSlug}
-                  title={post.data.title}
-                  description={post.data.description}
-                  imageSrc={post.data.imageSrc}
-                  imageAlt={post.data.imageAlt}
-                />
-              )
-            })}
+                return (
+                  <StudieCard
+                    book={post.data.book}
+                    createdAt={post.data.createdAt}
+                    updatedAt={post.data.updatedAt}
+                    slug={formatedSlug}
+                    title={post.data.title}
+                    description={post.data.description}
+                    imageSrc={post.data.imageSrc}
+                    imageAlt={post.data.imageAlt}
+                  />
+                )
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </article>
   </main>
   <ArticleSchema
@@ -240,3 +243,85 @@ const shareLinks = {
     imageSrc={imageSrc}
   />
 </RootLayout>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox'
+
+  const container = document.querySelector('#image-gallery') as HTMLDivElement
+  if (container) {
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: container,
+      children: 'a',
+      pswpModule: () => import('photoswipe'),
+    })
+
+    lightbox.on('uiRegister', () => {
+      lightbox?.pswp?.ui?.registerElement({
+        name: 'download-button',
+        order: 8,
+        isButton: true,
+        tagName: 'a',
+
+        // SVG with outline
+        html: {
+          isCustomSVG: true,
+          inner:
+            '<path d="M20.5 14.3 17.1 18V10h-2.2v7.9l-3.4-3.6L10 16l6 6.1 6-6.1ZM23 23H9v2h14Z" id="pswp__icn-download"/>',
+          outlineID: 'pswp__icn-download',
+        },
+
+        // Or provide full svg:
+        // html: '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" class="pswp__icn"><path d="M20.5 14.3 17.1 18V10h-2.2v7.9l-3.4-3.6L10 16l6 6.1 6-6.1ZM23 23H9v2h14Z" /></svg>',
+
+        // Or provide any other markup:
+        // html: '<i class="fa-solid fa-download"></i>'
+
+        onInit: (el, pswp) => {
+          const link = el as HTMLAnchorElement
+
+          link.setAttribute('download', 'estudio-biblico.webp')
+          link.setAttribute('rel', 'noopener noreferrer')
+
+          link.addEventListener('click', async event => {
+            event.preventDefault()
+
+            const url = pswp.currSlide?.data.src
+
+            if (!url) {
+              return
+            }
+
+            try {
+              const response = await fetch(url)
+
+              if (!response.ok) {
+                throw new Error('Failed to download image')
+              }
+
+              const blob = await response.blob()
+              const objectUrl = URL.createObjectURL(blob)
+
+              const downloadLink = document.createElement('a')
+              downloadLink.href = objectUrl
+              downloadLink.download = 'estudio-biblico.webp'
+
+              document.body.appendChild(downloadLink)
+              downloadLink.click()
+              downloadLink.remove()
+
+              URL.revokeObjectURL(objectUrl)
+            } catch (error) {
+              console.error('Image download failed:', error)
+            }
+          })
+
+          pswp.on('change', () => {
+            link.href = pswp.currSlide?.data.src ?? ''
+          })
+        },
+      })
+    })
+
+    lightbox.init()
+  }
+</script>

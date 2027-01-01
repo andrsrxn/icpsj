@@ -1,0 +1,26 @@
+---
+import Image from '@/components/Image.astro'
+import { cn } from '@/utils/theme'
+
+interface Props {
+  src: string
+  width: number
+  height: number
+  alt: string
+  class?: string
+}
+
+const { src, width, height, alt, class: className = '' } = Astro.props
+---
+
+<a
+  href={src}
+  data-pswp-width={width}
+  data-pswp-height={height}
+  target='_blank'
+  class={cn(
+    'cursor-zoom-in inline-block ring-2 ring-offset-2 ring-offset-base ring-primary-base shadow-lg',
+    className
+  )}>
+  <Image src={src} alt={alt} class={cn('size-full')} />
+</a>

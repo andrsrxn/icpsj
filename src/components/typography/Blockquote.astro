@@ -8,9 +8,9 @@ const { class: className, cite, ...props } = Astro.props
 ---
 
 <blockquote
-  class={cn('pl-24 border-l-3 border-primary-base flex flex-col gap-14 md:gap-24 my-20', className)}
+  class={cn('pl-24 border-l-3 border-primary-base flex flex-col gap-12 md:gap-24 my-20', className)}
   {...props}>
-  <Text type='label' class='leading-heading' size='2xl' tablet='3xl' tv='4xl' characters='sm'>
+  <Text type='label' class='leading-md' size='2xl' tablet='3xl' tv='4xl' characters='sm'>
     <slot />
   </Text>
   {cite && <cite class='text-base-subtle text-body-base 2xl:text-body-lg'>— {cite}</cite>}
